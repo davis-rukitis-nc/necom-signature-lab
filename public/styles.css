@@ -1461,3 +1461,59 @@ body.has-intro-open {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* v11: the page is dark but the editor panel is white, so native controls
+   (checkboxes, textarea scrollbars) must render in their light style. */
+.builder-panel,
+.preview-panel,
+.color-popover {
+  color-scheme: light;
+}
+
+.signature-mount [data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #9aa0a6;
+  font-weight: 400;
+}
+
+.paste-guide {
+  margin-top: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fffefb;
+  color: #222222;
+}
+
+.paste-guide summary {
+  cursor: pointer;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 760;
+  list-style-position: inside;
+}
+
+.paste-guide summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--radius);
+}
+
+.paste-guide__body {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0 0.95rem 0.95rem;
+}
+
+.paste-guide__client h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.paste-guide__client ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #4e4e4e;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}

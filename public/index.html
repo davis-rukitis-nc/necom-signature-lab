@@ -3,18 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
     <title>NECom Email Signature Lab</title>
     <meta
       name="description"
-      content="A one-page email signature builder for NECom and event-branded Gmail-ready signatures."
+      content="Internal NECom tool for building email signatures for Gmail, Outlook and Apple Mail."
     />
     <link
       rel="icon"
-      href="/favicon-necom.png"
+      href="/lab-7k4q2/favicon-necom.png"
       type="image/png"
     />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <link rel="stylesheet" href="/lab-7k4q2/styles.css" />
+    <script src="/lab-7k4q2/app.js" defer></script>
   </head>
   <body>
   <!--
@@ -30,10 +31,10 @@
 
     <main class="app-shell">
       <header class="topbar" aria-label="Application header">
-        <a class="brand-lockup" href="/" aria-label="NECom Email Signature Lab">
+        <a class="brand-lockup" href="/lab-7k4q2/" aria-label="NECom Email Signature Lab">
           <img
             class="brand-lockup__logo"
-            src="/necom-1.png"
+            src="/lab-7k4q2/necom-1.png"
             alt="NECom"
           />
           <span>Email Signature Lab</span>
@@ -75,19 +76,19 @@
               <div class="form-grid">
                 <label class="field">
                   <span data-i18n="nameLabel">Name</span>
-                  <input id="nameInput" autocomplete="name" type="text" />
+                  <input id="nameInput" data-i18n-placeholder="namePlaceholder" autocomplete="name" type="text" />
                 </label>
                 <label class="field">
                   <span data-i18n="titleLabel">Job title</span>
-                  <input id="titleInput" autocomplete="organization-title" type="text" />
+                  <input id="titleInput" data-i18n-placeholder="titlePlaceholder" autocomplete="organization-title" type="text" />
                 </label>
                 <label class="field">
                   <span data-i18n="phoneLabel">Phone</span>
-                  <input id="phoneInput" autocomplete="tel" type="tel" />
+                  <input id="phoneInput" data-i18n-placeholder="phonePlaceholder" autocomplete="tel" type="tel" />
                 </label>
                 <label class="field">
                   <span data-i18n="emailLabel">Email</span>
-                  <input id="emailInput" autocomplete="email" type="email" />
+                  <input id="emailInput" data-i18n-placeholder="emailPlaceholder" autocomplete="email" type="email" />
                 </label>
               </div>
 
@@ -301,13 +302,18 @@
 
           <section class="copy-tray" aria-label="Copy actions">
             <button class="primary-button" id="copyRenderedButton" type="button" data-i18n="copyRendered">
-              Copy for Gmail
+              Copy signature
             </button>
             <button class="secondary-button" id="copyHtmlButton" type="button" data-i18n="copyHtml">
               Copy HTML
             </button>
             <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
           </section>
+
+          <details class="paste-guide">
+            <summary data-i18n="pasteGuideTitle">How to add it to your email</summary>
+            <div class="paste-guide__body" id="pasteGuideBody"></div>
+          </details>
         </section>
 
         <section class="preview-panel" aria-label="Live preview">

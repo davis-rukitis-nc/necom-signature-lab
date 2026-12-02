@@ -2,6 +2,22 @@ const STORAGE_KEY = "necom-email-signature-lab-v8";
 const INTRO_STORAGE_KEY = "necom-email-signature-lab-tour-v3";
 const MINIMAL_COLOR = "#d8dada";
 
+// The app lives on an unlisted path under necom.lv. Images in a pasted signature are
+// loaded by the recipient's mail client, so they must be absolute public URLs.
+// Keep the old hosts serving the same files so already-pasted signatures keep working.
+const APP_PATH = "/lab-7k4q2";
+const ASSET_BASE = `https://www.necom.lv${APP_PATH}`;
+const LEGACY_ASSET_HOSTS = ["https://signature-lab.necom.workers.dev"];
+const asset = (file) => `${ASSET_BASE}/${file}`;
+
+// Personal details that older versions shipped as defaults for everyone.
+const LEGACY_PERSONAL_DEFAULTS = {
+  name: "Dāvis Rūķītis",
+  title: "Digital Operations Manager",
+  phone: "+371 260 78809",
+  email: "davis@necom.lv",
+};
+
 const BRAND_PRESETS = [
   {
     id: "necom",
@@ -15,8 +31,8 @@ const BRAND_PRESETS = [
     cardBg: "#111111",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/necom-black-transp.png",
-      minimal: "/necom-1.png",
+      black: asset("necom-black-transp.png"),
+      minimal: asset("necom-1.png"),
     },
     infoText: {
       en: {
@@ -41,8 +57,8 @@ const BRAND_PRESETS = [
     cardBg: "#cc2128",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/rrm-black-transp.png",
-      minimal: "https://signature-lab.necom.workers.dev/rrm-logo-2.png",
+      black: asset("rrm-black-transp.png"),
+      minimal: asset("rrm-logo-2.png"),
     },
     infoText: {
       en: {
@@ -67,9 +83,9 @@ const BRAND_PRESETS = [
     cardBg: "#fa4100",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/pnr-black.png",
-      minimal: "https://signature-lab.necom.workers.dev/pnr-light.png",
-      orange: "https://signature-lab.necom.workers.dev/pnr-orange.png",
+      black: asset("pnr-black.png"),
+      minimal: asset("pnr-light.png"),
+      orange: asset("pnr-orange.png"),
     },
     infoText: {
       en: {
@@ -94,8 +110,8 @@ const BRAND_PRESETS = [
     cardBg: "#e40521",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/rwch-logo.png",
-      minimal: "https://signature-lab.necom.workers.dev/rwch-logo-1.png",
+      black: asset("rwch-logo.png"),
+      minimal: asset("rwch-logo-1.png"),
     },
     infoText: {
       en: {
@@ -120,8 +136,8 @@ const BRAND_PRESETS = [
     cardBg: "#023047",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/rwf-logo.png",
-      minimal: "https://signature-lab.necom.workers.dev/rwf-logo-1.png",
+      black: asset("rwf-logo.png"),
+      minimal: asset("rwf-logo-1.png"),
     },
     infoText: {
       en: {
@@ -146,10 +162,10 @@ const BRAND_PRESETS = [
     cardBg: "#231F20",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/bwda-dark.png",
-      minimal: "https://signature-lab.necom.workers.dev/bwda-light.png",
-      darkStars: "https://signature-lab.necom.workers.dev/bwda-dark-stars.png",
-      lightStars: "https://signature-lab.necom.workers.dev/bwda-light-stars.png",
+      black: asset("bwda-dark.png"),
+      minimal: asset("bwda-light.png"),
+      darkStars: asset("bwda-dark-stars.png"),
+      lightStars: asset("bwda-light-stars.png"),
     },
     infoText: {
       en: {
@@ -174,7 +190,7 @@ const BRAND_PRESETS = [
     cardBg: "#f1f1f1",
     cardLogoVariant: "custom",
     logoVariants: {
-      custom: "https://signature-lab.necom.workers.dev/necom-1.png",
+      custom: asset("necom-1.png"),
     },
     infoText: {
       en: {
@@ -400,8 +416,14 @@ const TRANSLATIONS = {
     rowAddress: "Address",
     rowWebsite: "Website",
     rowInfo: "Info text",
-    copyRendered: "Copy for Gmail",
+    copyRendered: "Copy signature",
     copyHtml: "Copy HTML",
+    namePlaceholder: "Your name",
+    titlePlaceholder: "Your job title",
+    phonePlaceholder: "+371 2000 0000",
+    emailPlaceholder: "name@necom.lv",
+    nameMissing: "Add your name first, then copy.",
+    pasteGuideTitle: "How to add it to your email",
     desktopView: "Desktop",
     mobileView: "Mobile",
     shuffleEmail: "New preview email",
@@ -409,7 +431,7 @@ const TRANSLATIONS = {
     customColorTitle: "Custom color",
     hexLabel: "Hex",
     applyColor: "Apply color",
-    copiedRendered: "Signature copied for Gmail.",
+    copiedRendered: "Signature copied. Paste it into your email signature settings.",
     copiedHtml: "Signature HTML copied.",
     copiedFallback: "Copied as plain HTML. Your browser blocked rich clipboard access.",
     copyFailed: "Copy failed. Select the preview and copy manually.",
@@ -482,8 +504,14 @@ const TRANSLATIONS = {
     rowAddress: "Adrese",
     rowWebsite: "Mājaslapa",
     rowInfo: "Info teksts",
-    copyRendered: "Kopēt Gmail",
+    copyRendered: "Kopēt parakstu",
     copyHtml: "Kopēt HTML",
+    namePlaceholder: "Vārds Uzvārds",
+    titlePlaceholder: "Amats",
+    phonePlaceholder: "+371 2000 0000",
+    emailPlaceholder: "vards@necom.lv",
+    nameMissing: "Vispirms ieraksti savu vārdu.",
+    pasteGuideTitle: "Kā pievienot parakstu e-pastam",
     desktopView: "Dators",
     mobileView: "Mobilais",
     shuffleEmail: "Jauns piemēra e-pasts",
@@ -491,7 +519,7 @@ const TRANSLATIONS = {
     customColorTitle: "Pielāgota krāsa",
     hexLabel: "Hex",
     applyColor: "Lietot krāsu",
-    copiedRendered: "Paraksts nokopēts Gmail lietošanai.",
+    copiedRendered: "Paraksts nokopēts. Ielīmē to e-pasta paraksta iestatījumos.",
     copiedHtml: "Paraksta HTML nokopēts.",
     copiedFallback: "Nokopēts kā HTML teksts. Pārlūks bloķēja rich clipboard piekļuvi.",
     copyFailed: "Kopēšana neizdevās. Iezīmē priekšskatījumu un kopē manuāli.",
@@ -553,7 +581,7 @@ const INTRO_STEPS = {
     },
     {
       title: "Make it mobile safe.",
-      body: "In Layout, choose visible rows and how contact details should behave. Stacked rows are safest for Gmail on phones.",
+      body: "In Layout, choose visible rows and how contact details should behave. Stacked rows are safest on phones.",
       bullets: ["One line is useful for compact desktop signatures.", "Stacked rows are better for long emails and mobile safety."],
       target: "#contactLayoutButton",
       tab: "layout",
@@ -567,9 +595,9 @@ const INTRO_STEPS = {
       placement: "left",
     },
     {
-      title: "Copy for Gmail.",
-      body: "Use Copy for Gmail, then paste into Gmail signature settings. Copy HTML is mostly for technical checks.",
-      bullets: ["Send yourself one test email before using it daily.", "For normal team use, choose Copy for Gmail."],
+      title: "Copy and paste.",
+      body: "Use Copy signature, then paste it into your email signature settings. The steps for Gmail, Outlook and Apple Mail are right below.",
+      bullets: ["Send yourself one test email before using it daily.", "Copy HTML is mostly for technical checks."],
       target: ".copy-tray",
       placement: "top",
     },
@@ -607,7 +635,7 @@ const INTRO_STEPS = {
     },
     {
       title: "Sakārto mobilo skatu.",
-      body: "Sadaļā Rindas izvēlies redzamās rindas un kontaktu izkārtojumu. Rindās ir drošākā izvēle Gmail telefonā.",
+      body: "Sadaļā Rindas izvēlies redzamās rindas un kontaktu izkārtojumu. Rindās ir drošākā izvēle telefonā.",
       bullets: ["Vienā rindā der kompaktam desktop parakstam.", "Rindās ir labāk gariem e-pastiem un mobilajai drošībai."],
       target: "#contactLayoutButton",
       tab: "layout",
@@ -621,11 +649,74 @@ const INTRO_STEPS = {
       placement: "left",
     },
     {
-      title: "Kopē Gmail.",
-      body: "Izmanto Kopēt Gmail un ielīmē Gmail paraksta iestatījumos. Kopēt HTML vairāk domāts tehniskai pārbaudei.",
-      bullets: ["Pirms ikdienas lietošanas nosūti sev testa e-pastu.", "Komandas ikdienai izmanto Kopēt Gmail."],
+      title: "Nokopē un ielīmē.",
+      body: "Spied Kopēt parakstu un ielīmē to e-pasta paraksta iestatījumos. Soļi Gmail, Outlook un Apple Mail ir turpat zemāk.",
+      bullets: ["Pirms ikdienas lietošanas nosūti sev testa e-pastu.", "Kopēt HTML vairāk domāts tehniskai pārbaudei."],
       target: ".copy-tray",
       placement: "top",
+    },
+  ],
+};
+
+const PASTE_GUIDE = {
+  en: [
+    {
+      client: "Gmail",
+      steps: [
+        "Open Gmail in a browser, click the gear icon, then See all settings.",
+        "In General, scroll to Signature and click Create new.",
+        "Paste with Ctrl+V (Cmd+V on Mac).",
+        "Pick it under Signature defaults for new emails and replies.",
+        "Scroll down and click Save Changes.",
+      ],
+    },
+    {
+      client: "Outlook",
+      steps: [
+        "New Outlook and Outlook on the web: Settings, Account, Signatures.",
+        "Classic Outlook for Windows: File, Options, Mail, Signatures.",
+        "Outlook for Mac: Outlook menu, Settings, Signatures.",
+        "Create a new signature, paste it, set it as default and save.",
+      ],
+    },
+    {
+      client: "Apple Mail",
+      steps: [
+        "Mail menu, Settings, Signatures. Select your account and click +.",
+        "Untick Always match my default message font.",
+        "Paste the signature into the right-hand box.",
+        "If logos do not show, copy again from Safari and paste once more.",
+      ],
+    },
+  ],
+  lv: [
+    {
+      client: "Gmail",
+      steps: [
+        "Atver Gmail pārlūkā, spied zobrata ikonu un See all settings.",
+        "Cilnē General atrodi Signature un spied Create new.",
+        "Ielīmē ar Ctrl+V (Mac: Cmd+V).",
+        "Sadaļā Signature defaults izvēlies to jauniem e-pastiem un atbildēm.",
+        "Lapas apakšā spied Save Changes.",
+      ],
+    },
+    {
+      client: "Outlook",
+      steps: [
+        "Jaunais Outlook un Outlook pārlūkā: Settings, Account, Signatures.",
+        "Klasiskais Outlook Windows: File, Options, Mail, Signatures.",
+        "Outlook Mac: Outlook izvēlne, Settings, Signatures.",
+        "Izveido jaunu parakstu, ielīmē, iestati kā noklusējumu un saglabā.",
+      ],
+    },
+    {
+      client: "Apple Mail",
+      steps: [
+        "Mail izvēlne, Settings, Signatures. Izvēlies kontu un spied +.",
+        "Noņem ķeksi Always match my default message font.",
+        "Ielīmē parakstu labajā laukā.",
+        "Ja logo nerādās, nokopē vēlreiz no Safari un ielīmē no jauna.",
+      ],
     },
   ],
 };
@@ -634,10 +725,10 @@ const DEFAULT_STATE = {
   language: "en",
   previewViewport: "desktop",
   brandId: "necom",
-  name: "Dāvis Rūķītis",
-  title: "Digital Operations Manager",
-  phone: "+371 260 78809",
-  email: "davis@necom.lv",
+  name: "",
+  title: "",
+  phone: "",
+  email: "",
   showEmail: false,
   address1: "Brīvības iela 40-34, Rīga",
   address2: "LV-1050, Latvia",
@@ -707,6 +798,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function bindElements() {
   const ids = [
+    "pasteGuideBody",
     "presetGrid",
     "resetButton",
     "nameInput",
@@ -831,10 +923,31 @@ function loadState() {
       merged.logoVariant = "minimal";
     }
 
+    merged.logoUrl = migrateAssetUrl(merged.logoUrl);
+
+    // Never hand one person's untouched sample details to the rest of the team.
+    const hasLegacySample = Object.entries(LEGACY_PERSONAL_DEFAULTS).every(
+      ([key, value]) => merged[key] === value,
+    );
+    if (hasLegacySample) {
+      Object.keys(LEGACY_PERSONAL_DEFAULTS).forEach((key) => {
+        merged[key] = "";
+      });
+    }
+
     return merged;
   } catch {
     return structuredClone(DEFAULT_STATE);
   }
+}
+
+// Relative paths only work inside this app, never in a recipient's inbox, and our own
+// logos should always point at the current asset host.
+function migrateAssetUrl(url) {
+  if (typeof url !== "string" || !url) return url;
+  if (url.startsWith("/")) return asset(url.replace(/^\/+/, "").split("/").pop());
+  const legacyHost = LEGACY_ASSET_HOSTS.find((host) => url.startsWith(`${host}/`));
+  return legacyHost ? asset(url.slice(legacyHost.length + 1)) : url;
 }
 
 function saveState() {
@@ -934,8 +1047,11 @@ function bindEvents() {
     applyBrand(button.dataset.brandId);
   });
 
+  // Reset restores the design, but keeps the person's own details.
   elements.resetButton.addEventListener("click", () => {
-    state = structuredClone(DEFAULT_STATE);
+    const { name, title, phone, email, language } = state;
+    state = { ...structuredClone(DEFAULT_STATE), name, title, phone, email, language };
+    state.infoText = getCurrentBrandInfoText(state.infoVariant);
     saveAndRender();
   });
 
@@ -1461,6 +1577,27 @@ function translateStaticText() {
   document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
     node.setAttribute("aria-label", t(node.dataset.i18nAria));
   });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    node.setAttribute("placeholder", t(node.dataset.i18nPlaceholder));
+  });
+
+  renderPasteGuide();
+}
+
+function renderPasteGuide() {
+  if (!elements.pasteGuideBody) return;
+  const guide = PASTE_GUIDE[state.language] || PASTE_GUIDE.en;
+  elements.pasteGuideBody.innerHTML = guide
+    .map(
+      ({ client, steps }) => `
+        <section class="paste-guide__client">
+          <h3>${escapeHtml(client)}</h3>
+          <ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+        </section>
+      `,
+    )
+    .join("");
 }
 
 function renderSelects() {
@@ -1671,7 +1808,6 @@ function buildSignatureHtml(options = {}) {
   const width = clamp(Number(state.signatureWidth), 300, 620);
   const logoSize = clamp(Number(state.logoSize), 40, 160);
   const logoCellWidth = logoSize + 20;
-  const borderRadius = "0";
   const borderStyle =
     state.signatureStyle === "topBorder"
       ? `border:1px solid #e8e8e8; border-top:5px solid ${accent};`
@@ -1727,11 +1863,14 @@ function buildSignatureHtml(options = {}) {
 
   maybeAddBanner(rows, "bottom", width);
 
+  // The width attribute is what classic Outlook (Word engine) uses; webmail and phones
+  // follow the inline width/max-width instead, so the signature can shrink on mobile.
+  // Borders sit on a cell rather than the table because Outlook draws those reliably.
   return `
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="${width}" style="border-collapse:collapse; width:100%; max-width:${width}px; mso-table-lspace:0pt; mso-table-rspace:0pt;">
       <tr>
-        <td style="padding:0;">
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse; width:100%; max-width:${width}px; ${borderStyle} border-radius:${borderRadius};">
+        <td style="padding:0; ${borderStyle}">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse; width:100%;">
             ${rows.join("")}
           </table>
         </td>
@@ -1754,8 +1893,8 @@ function renderHeaderTable({ editable, logoSize, logoCellWidth, text }) {
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; border-collapse:collapse; table-layout:fixed;">
       <tr>
         <td valign="middle" style="padding:0; vertical-align:middle; font-size:16px; line-height:20px; color:${text};">
-          <div${editableAttr(editable, "name")} style="font-weight:700; color:${text};">${escapeHtml(state.name)}</div>
-          <div${editableAttr(editable, "title")} style="margin-top:2px; font-size:12px; line-height:16px; color:#222222;">${escapeHtml(state.title)}</div>
+          ${editable || state.name.trim() ? `<div${editableAttr(editable, "name")} style="font-weight:700; color:${text};">${escapeHtml(state.name)}</div>` : ""}
+          ${editable || state.title.trim() ? `<div${editableAttr(editable, "title")} style="margin-top:2px; font-size:12px; line-height:16px; color:#222222;">${escapeHtml(state.title)}</div>` : ""}
         </td>
         ${logoHtml}
       </tr>
@@ -1903,6 +2042,12 @@ function handleInlineEdit(event) {
 }
 
 async function copyRenderedSignature() {
+  if (!state.name.trim()) {
+    setCopyStatus(t("nameMissing"));
+    elements.nameInput.focus();
+    return;
+  }
+
   const html = buildSignatureHtml({ editable: false });
 
   try {
@@ -1925,6 +2070,12 @@ async function copyRenderedSignature() {
 }
 
 async function copyHtmlSignature() {
+  if (!state.name.trim()) {
+    setCopyStatus(t("nameMissing"));
+    elements.nameInput.focus();
+    return;
+  }
+
   try {
     await navigator.clipboard.writeText(buildSignatureHtml({ editable: false }));
     setCopyStatus(t("copiedHtml"));
@@ -2004,7 +2155,9 @@ function getBrandInfoText(brand, language, variant) {
 
 function editableAttr(editable, field) {
   if (!editable) return "";
-  return ` contenteditable="true" data-edit-field="${field}" spellcheck="false"`;
+  const placeholderKey = `${field}Placeholder`;
+  const placeholder = TRANSLATIONS.en[placeholderKey] ? ` data-placeholder="${escapeAttribute(t(placeholderKey))}"` : "";
+  return ` contenteditable="true" data-edit-field="${field}" spellcheck="false"${placeholder}`;
 }
 
 function escapeHtml(value) {

@@ -1,70 +1,65 @@
 # NECom Email Signature Lab
 
-A static one-page app for building NECom and event-branded Gmail-ready email signatures.
+Internal tool for building NECom and event-branded email signatures for Gmail, Outlook and Apple Mail.
+Plain static files (`public/`), no build step.
 
-## Deploy on Cloudflare Pages
+- **App:** `https://www.necom.lv/lab-7k4q2/` (unlisted, password protected, `noindex`)
+- **Password:** Vercel → project `signature-lab` → Settings → Environment Variables → `SIGNATURE_LAB_PASSWORD`.
+  Changing it signs everyone out.
 
-Use these settings:
+## How it is hosted
 
 ```text
-Framework preset: None
-Build command: leave empty
-Build output directory: public
+www.necom.lv/lab-7k4q2/*  ──rewrite (necom.lv Vercel project routing rule)──▶  signature-lab Vercel project
+                                                                                  ├─ middleware.js  password gate (app only)
+                                                                                  └─ public/        static files
 ```
 
-## Deploy as Cloudflare Workers Static Assets
+- `middleware.js` asks for the password before serving HTML, JS and CSS. **Images are never gated**: every pasted
+  signature loads its logo from `https://www.necom.lv/lab-7k4q2/<file>.png`, so those URLs must stay public forever.
+- `vercel.json` maps `/lab-7k4q2/*` to `public/`, adds `X-Robots-Tag: noindex` everywhere and caches PNGs.
+- There is deliberately no `robots.txt` entry: listing the path there would advertise it.
 
-The included `wrangler.toml` points Workers to the static output:
+### Old Cloudflare host
 
-```toml
-assets = { directory = "./public" }
+Signatures made before v1.1 load logos from `https://signature-lab.necom.workers.dev/<file>.png`.
+Keep that Worker deployed (`npm run deploy:cloudflare`, config in `wrangler.toml`). On Cloudflare, `public/_redirects`
+sends the old app page to the new address while the images keep working.
+
+## Rules that keep signatures from breaking
+
+1. Never rename or delete a PNG in `public/`. Add new files instead.
+2. Logo URLs in `public/app.js` always go through `asset("file.png")`, which builds an absolute URL from `ASSET_BASE`.
+3. If the app path ever changes, update `APP_PATH` in `public/app.js`, `middleware.js`, `vercel.json`,
+   `public/index.html`, `public/_redirects` and the necom.lv routing rule, and keep the old path serving images.
+
+`npm run check` (also run by GitHub Actions on every push) verifies the logo files exist, logo URLs are absolute,
+and the path is consistent everywhere.
+
+## Local development
+
+```bash
+npm install
+npx vercel dev
 ```
+
+Set `SIGNATURE_LAB_PASSWORD` in `.env.local` for `vercel dev`. Open `http://localhost:3000/lab-7k4q2/`.
+Note that the preset logos load from production (`ASSET_BASE`).
 
 ## Files
 
 ```text
 public/
-  index.html
-  styles.css
-  app.js
-  favicon.svg
-  _headers
-wrangler.toml
-package.json
-README.md
+  index.html      markup
+  styles.css      app styles
+  app.js          presets, translations (EN/LV), signature HTML builder, guided tour
+  *.png           logos used by pasted signatures (never rename)
+  _headers        Cloudflare headers (old host)
+  _redirects      Cloudflare redirect to the new address (old host)
+middleware.js     Vercel password gate
+vercel.json       Vercel static hosting config
+scripts/check.mjs guardrails
+wrangler.toml     Cloudflare Worker for the old host
 ```
 
-## Features
-
-- v10 onboarding: cleaner guided product tour copy, no confusing black “Press” badges, softer highlight card styling, and the same real-interface targeting in EN/LV.
-- v9 onboarding: guided product tour that highlights the real buttons, tabs, preview controls and copy actions in EN/LV.
-- v8 onboarding: first-visit intro overlay with EN/LV guide, reusable help button, and a shadow/glow explainer card.
-- v7 UI polish: pill title, vertically centered editor on desktop, wider editor panel, responsive centered preview.
-- Contact layout switch: stacked T/E/W rows for mobile-safe signatures, or one-line compact contacts for desktop/thread use.
-- Presets default to minimal logo variants where available.
-- Wider editor panel and vertically centered desktop workspace.
-
-- Clean NECom header using the light logo and remote PNG favicon.
-- English default with Latvian language switch.
-- Logo/color brand picker for NECom and event presets.
-- Custom brand option.
-- Custom dropdowns for design, logo version, info length, and banner placement.
-- Left border and top border signature styles only.
-- Controlled brand-color palette plus an in-app RGB/HEX custom color picker.
-- Separate website link color control for accessibility.
-- Editable person, contact, website, logo, info text, and banner fields.
-- Modular signature rows.
-- Full / Compact / Minimal row presets.
-- Optional full-width banner image with position and spacer controls.
-- Desktop/mobile preview switch on the right.
-- Responsive preview panel that grows with the email content.
-- Gmail-style email preview with random EN/LV placeholder emails and proper avatar/sender metadata.
-- Copy rendered signature for Gmail.
-- Copy raw HTML.
-- Table-based inline signature HTML for better Gmail/email-client safety.
-
-## Notes
-
-The guided tour is shown once per browser and can be reopened with the ? button in the header.
-
-The generated signature avoids external CSS and JavaScript. It uses table layout, inline CSS, controlled image widths, a fluid max-width container, a fixed right logo cell, and an optional stacked contact layout to keep the signature readable in desktop Gmail, mobile Gmail, and common email clients.
+See `CHANGELOG.md` for history.
