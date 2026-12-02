@@ -29,6 +29,7 @@ const BRAND_PRESETS = [
     linkColor: "#B59A71",
     cardBg: "#111111",
     cardLogoVariant: "minimal",
+    defaultLogoVariant: "black",
     logoVariants: {
       black: asset("necom-black-transp.png"),
       minimal: asset("necom-1.png"),
@@ -189,7 +190,7 @@ const BRAND_PRESETS = [
     cardBg: "#f1f1f1",
     cardLogoVariant: "custom",
     logoVariants: {
-      custom: asset("necom-1.png"),
+      custom: asset("necom-black-transp.png"),
     },
     infoText: {
       en: {
@@ -242,7 +243,6 @@ const LINK_COLORS = [
 const EMAIL_EXAMPLES = {
   en: [
     {
-      email: "aigars@necom.lv",
       subject: "Breakfast with Bordeaux?",
       text: `Friends,
 this morning the coffee tasted like Monday, and Monday tasted like badly chilled prosecco.
@@ -254,7 +254,6 @@ A small step for mankind. A giant leap for inbox civilization.
 Cheers,`,
     },
     {
-      email: "aigars@necom.lv",
       subject: "A meeting with potential",
       text: `Colleagues,
 today’s meeting was like a young Chablis — promising at first, a little sharp in the middle, but by the end you realize there is potential.
@@ -264,7 +263,6 @@ Next time, let’s bring fewer slides, more thoughts and, in an ideal world, som
 Life is beautiful,`,
     },
     {
-      email: "aigars@necom.lv",
       subject: "On lunch and civilization",
       text: `Friends,
 a reminder that lunch is not a sign of weakness. It is a form of civilization.
@@ -272,10 +270,10 @@ a reminder that lunch is not a sign of weakness. It is a form of civilization.
 A person who has not eaten between 12:00 and 15:00 cannot make strategic decisions. They can only move calendar invites around and look at colleagues with a sadness worthy of Burgundy.
 
 Go eat. The world can wait.
-`,
+
+Bon appétit,`,
     },
     {
-      email: "aigars@necom.lv",
       subject: "It is not a crisis if there is cheese",
       text: `Good afternoon,
 the situation is, of course, complicated. As always.
@@ -286,25 +284,9 @@ Let’s continue with dignity, calm and a small dose of theatrical confidence.
 
 Cheers,`,
     },
-    {
-      email: "maveriks@necom.lv",
-      subject: "vau?",
-      text: "Vau. I honestly didn’t know what to write here. He’s never told me anything memorable enough to stay in my head.",
-    },
-    {
-      email: "tako@necom.lv",
-      subject: "vau?",
-      text: "VAU. I honestly didn’t know what to write here either. He’s never told me anything memorable enough to stay in my head, either. But his bark is uppercase because he’s a more powerful barker than maveriks@necom.lv.",
-    },
-    {
-      email: "valda@necom.lv",
-      subject: "che palle!",
-      text: "va fanculo!! si si si si (haha sisi mentioned)",
-    },
   ],
   lv: [
     {
-      email: "aigars@necom.lv",
       subject: "Brokastis ar bordo?",
       text: `Draugi,
 šorīt kafija garšoja pēc pirmdienas, bet pirmdiena — pēc slikti atdzesēta proseko.
@@ -316,7 +298,6 @@ Mazs solis cilvēcei. Liels solis inbox civilizācijai.
 Priekā,`,
     },
     {
-      email: "aigars@necom.lv",
       subject: "Sapulce, kurai bija potenciāls",
       text: `Kolēģi,
 šodienas sapulce bija kā jauns šablī — sākumā cerīga, vidū mazliet skāba, beigās tomēr saproti, ka potenciāls ir.
@@ -326,18 +307,17 @@ Nākamreiz paņemam mazāk slaidu, vairāk domu un, ideālā pasaulē, arī kaut
 Dzīve ir skaista,`,
     },
     {
-      email: "aigars@necom.lv",
       subject: "Par pusdienām un civilizāciju",
       text: `Draugi,
 atgādinu, ka pusdienas nav vājuma pazīme. Tā ir civilizācijas forma.
 
-Cilvēks, kurš starp 12:00 un 15:00 nav ēdis, nevar pieņemt stratēģiskus lēmumus. Viņš var tikai pārvietot kalendāra ielūgumus un skatīties uz kolēģiem ar burgundieša cienīgu skumju pilnu skatienu.
+Cilvēks, kurš starp 12:00 un 15:00 nav ēdis, nevar pieņemt stratēģiskus lēmumus. Viņš var tikai pārvietot kalendāra ielūgumus un skatīties uz kolēģiem ar Burgundijas cienīgām skumjām acīs.
 
 Ejiet ēst. Pasaule pagaidīs.
-`,
+
+Labu apetīti,`,
     },
     {
-      email: "aigars@necom.lv",
       subject: "Krīze nav krīze, ja ir siers",
       text: `Labdien,
 situācija, protams, ir sarežģīta. Kā vienmēr.
@@ -347,21 +327,6 @@ Bet pirms saucam to par krīzi, lūdzu, pārbaudām trīs lietas: vai ir siers, 
 Turpinām ar cieņu, mieru un nelielu devu teatrālas pašpārliecības.
 
 Priekā,`,
-    },
-    {
-      email: "maveriks@necom.lv",
-      subject: "vau?",
-      text: "vau. īsti nezināju, ko te rakstīt. Viņš man nekad nav neko tādu stāstījis, lai būtu palicis atmiņā.",
-    },
-    {
-      email: "tako@necom.lv",
-      subject: "vau?",
-      text: "VAU. īsti nezināju, ko te rakstīt. Viņš arī man nekad nav neko tādu stāstījis, lai būtu palicis atmiņā. Bet viņam bija uppercase rējiens, jo jaudīgāks rējējs nekā maveriks@necom.lv.",
-    },
-    {
-      email: "valda@necom.lv",
-      subject: "che palle!",
-      text: "va fanculo!! si si si si (haha sisi mentioned)",
     },
   ],
 };
@@ -444,8 +409,8 @@ const DEFAULT_STATE = {
   websiteUrl: "https://www.necom.lv",
   infoVariant: "full",
   infoText: BRAND_PRESETS[0].infoText.en.full,
-  logoVariant: "minimal",
-  logoUrl: BRAND_PRESETS[0].logoVariants.minimal,
+  logoVariant: "black",
+  logoUrl: BRAND_PRESETS[0].logoVariants.black,
   logoSize: 72,
   signatureStyle: "leftBorder",
   contactLayout: "stacked",
@@ -466,6 +431,7 @@ const DEFAULT_STATE = {
     banner: false,
   },
   activeEmailIndex: 0,
+  blackLogoDefaultApplied: true,
 };
 
 const TRANSLATIONS = {
@@ -687,6 +653,12 @@ function currentBrand() {
   return BRAND_PRESETS.find((brand) => brand.id === state.brandId) || BRAND_PRESETS[0];
 }
 
+// The logo a new signature starts with. Brand tiles keep using cardLogoVariant.
+function defaultLogoVariant(brand) {
+  const variant = brand.defaultLogoVariant || brand.cardLogoVariant;
+  return brand.logoVariants[variant] ? variant : Object.keys(brand.logoVariants)[0];
+}
+
 function getBrandLogo(brand) {
   return brand.logoVariants[brand.cardLogoVariant] || Object.values(brand.logoVariants)[0];
 }
@@ -708,8 +680,8 @@ function applyBrand(brandId) {
     accentColor: brand.accentColor,
     textColor: brand.textColor,
     linkColor: brand.linkColor || brand.accentColor,
-    logoVariant: brand.cardLogoVariant,
-    logoUrl: getBrandLogo(brand),
+    logoVariant: defaultLogoVariant(brand),
+    logoUrl: brand.logoVariants[defaultLogoVariant(brand)],
     infoText: getBrandInfoText(brand, state.language, state.infoVariant),
   });
 }
@@ -1017,6 +989,21 @@ function loadState() {
     }
 
     merged.logoUrl = migrateAssetUrl(merged.logoUrl);
+
+    // v1.3: NECom signatures default to the black logo. Move people who were still on
+    // the old light default once; anyone choosing Minimal afterwards keeps it.
+    if (!saved.blackLogoDefaultApplied) {
+      const necom = BRAND_PRESETS[0];
+      if (merged.brandId === "necom" && merged.logoUrl === necom.logoVariants.minimal) {
+        merged.logoVariant = "black";
+        merged.logoUrl = necom.logoVariants.black;
+      }
+      if (merged.brandId === "custom" && merged.logoUrl === necom.logoVariants.minimal) {
+        merged.logoVariant = "custom";
+        merged.logoUrl = asset("necom-black-transp.png");
+      }
+      merged.blackLogoDefaultApplied = true;
+    }
 
     // Never hand one person's untouched sample details to the rest of the team.
     const hasLegacySample = Object.entries(LEGACY_PERSONAL_DEFAULTS).every(
