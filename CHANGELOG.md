@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12
+
+- NECom signatures now start with the black logo (the light "Minimal" logo was barely visible on white
+  email). People still on the old default are moved over once; choosing Minimal again sticks. The Custom
+  brand also starts with the black NECom logo.
+- Preview emails cleaned up: removed the leftover dog and joke-sender entries from the old preview concept,
+  added a sign-off to the lunch email, and smoothed one Latvian sentence.
+
 ## 1.2.0 — 2026-12
 
 Redesigned as a plain internal tool.
