@@ -3,390 +3,248 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NECom Email Signature Lab</title>
-    <meta
-      name="description"
-      content="A one-page email signature builder for NECom and event-branded Gmail-ready signatures."
-    />
-    <link
-      rel="icon"
-      href="/favicon-necom.png"
-      type="image/png"
-    />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Email signature · NECom</title>
+    <meta name="description" content="Internal NECom tool for building email signatures for Gmail, Outlook and Apple Mail." />
+    <link rel="icon" href="/lab-7k4q2/favicon-necom.png" type="image/png" />
+    <link rel="stylesheet" href="/lab-7k4q2/styles.css" />
+    <script src="/lab-7k4q2/app.js" defer></script>
   </head>
   <body>
-  <!--
-`7MN.   `7MF'`7MM"""YMM    .g8"""bgd                          
-  MMN.    M    MM     7  .dP'     `M                          
-  M YMb   M    MM   d    dM'       ` ,pW"Wq.`7MMpMMMb.pMMMb.  
-  M  `MN. M    MMmmMM    MM         6W'   `Wb MM    MM    MM  
-  M   `MM.M    MM   Y  , MM.        8M     M8 MM    MM    MM  
-  M     YMM    MM     ,M `Mb.     ,'YA.   ,A9 MM    MM    MM  
-.JML.    YM  .JMMmmmmMMM   `"bmmmd'  `Ybmd9'.JMML  JMML  JMML. 
-  -->
-    <a class="skip-link" href="#builder">Skip to builder</a>
+    <!--
+`7MN.   `7MF'`7MM"""YMM    .g8"""bgd
+  MMN.    M    MM     7  .dP'     `M
+  M YMb   M    MM   d    dM'       ` ,pW"Wq.`7MMpMMMb.pMMMb.
+  M  `MN. M    MMmmMM    MM         6W'   `Wb MM    MM    MM
+  M   `MM.M    MM   Y  , MM.        8M     M8 MM    MM    MM
+  M     YMM    MM     ,M `Mb.     ,'YA.   ,A9 MM    MM    MM
+.JML.    YM  .JMMmmmmMMM   `"bmmmd'  `Ybmd9'.JMML  JMML  JMML.
+    -->
+    <a class="skip-link" href="#editor">Skip to editor</a>
 
-    <main class="app-shell">
-      <header class="topbar" aria-label="Application header">
-        <a class="brand-lockup" href="/" aria-label="NECom Email Signature Lab">
-          <img
-            class="brand-lockup__logo"
-            src="/necom-1.png"
-            alt="NECom"
-          />
-          <span>Email Signature Lab</span>
-        </a>
+    <header class="app-bar">
+      <a class="app-bar__brand" href="/lab-7k4q2/">
+        <img class="app-bar__logo app-bar__logo--light" src="/lab-7k4q2/necom-black-transp.png" alt="NECom" />
+        <img class="app-bar__logo app-bar__logo--dark" src="/lab-7k4q2/necom-1.png" alt="NECom" />
+        <span class="app-bar__divider" aria-hidden="true"></span>
+        <span class="app-bar__title" data-i18n="appTitle">Email signature</span>
+      </a>
+      <div class="segmented segmented--small" role="radiogroup" data-choice="language" data-i18n-aria="language" aria-label="Language"></div>
+    </header>
 
-        <div class="topbar-actions">
-          <div class="language-switch" aria-label="Language">
-            <button class="language-switch__button is-active" type="button" data-language="en">EN</button>
-            <button class="language-switch__button" type="button" data-language="lv">LV</button>
-          </div>
-          <button class="intro-open-button" id="introOpenButton" type="button" data-i18n-aria="openIntro" aria-label="Open guide">
-            ?
-          </button>
-        </div>
-      </header>
-
-      <section class="workspace">
-        <section class="builder-panel" id="builder" aria-label="Signature builder">
-          <div class="builder-toolbar">
-            <div class="preset-grid" id="presetGrid" aria-label="Brand preset"></div>
-            <button class="icon-reset" id="resetButton" type="button" data-i18n-aria="reset" aria-label="Reset">
-              ↺
-            </button>
-          </div>
-
-          <nav class="editor-tabs" aria-label="Editor sections">
-            <button class="editor-tab is-active" type="button" data-tab-target="content" data-i18n="tabContent">Content</button>
-            <button class="editor-tab" type="button" data-tab-target="style" data-i18n="tabStyle">Style</button>
-            <button class="editor-tab" type="button" data-tab-target="media" data-i18n="tabMedia">Media</button>
-            <button class="editor-tab" type="button" data-tab-target="layout" data-i18n="tabLayout">Layout</button>
-          </nav>
-
-          <div class="editor-tab-panel is-active" data-tab-panel="content">
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="personTitle">Person</span>
-              </div>
-
-              <div class="form-grid">
-                <label class="field">
-                  <span data-i18n="nameLabel">Name</span>
-                  <input id="nameInput" autocomplete="name" type="text" />
-                </label>
-                <label class="field">
-                  <span data-i18n="titleLabel">Job title</span>
-                  <input id="titleInput" autocomplete="organization-title" type="text" />
-                </label>
-                <label class="field">
-                  <span data-i18n="phoneLabel">Phone</span>
-                  <input id="phoneInput" autocomplete="tel" type="tel" />
-                </label>
-                <label class="field">
-                  <span data-i18n="emailLabel">Email</span>
-                  <input id="emailInput" autocomplete="email" type="email" />
-                </label>
-              </div>
-
-              <label class="toggle-line">
-                <input id="showEmailInput" type="checkbox" />
-                <span data-i18n="showEmailLabel">Show email address</span>
-              </label>
-            </section>
-
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="detailsTitle">Details</span>
-              </div>
-
-              <div class="form-grid">
-                <label class="field">
-                  <span data-i18n="address1Label">Address line 1</span>
-                  <input id="address1Input" type="text" />
-                </label>
-                <label class="field">
-                  <span data-i18n="address2Label">Address line 2</span>
-                  <input id="address2Input" type="text" />
-                </label>
-                <label class="field">
-                  <span data-i18n="websiteLabelLabel">Website label</span>
-                  <input id="websiteLabelInput" type="text" />
-                </label>
-                <label class="field">
-                  <span data-i18n="websiteUrlLabel">Website URL</span>
-                  <input id="websiteUrlInput" type="url" />
-                </label>
-              </div>
-
-              <div class="custom-select info-variant-select" data-select="infoVariant">
-                <span class="select-label" data-i18n="infoVariantLabel">Info length</span>
-                <button class="select-button" id="infoVariantButton" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
-                <div class="select-menu" id="infoVariantMenu" role="listbox"></div>
-              </div>
-
-              <label class="field info-field">
-                <span data-i18n="infoTextLabel">Info text</span>
-                <textarea id="infoTextInput" rows="5"></textarea>
-              </label>
-            </section>
-          </div>
-
-          <div class="editor-tab-panel" data-tab-panel="style">
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="designTitle">Design</span>
-              </div>
-
-              <div class="stack">
-                <div class="custom-select" data-select="signatureStyle">
-                  <span class="select-label" data-i18n="signatureStyleLabel">Signature design</span>
-                  <button class="select-button" id="signatureStyleButton" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
-                  <div class="select-menu" id="signatureStyleMenu" role="listbox"></div>
-                </div>
-
-                <div class="range-field">
-                  <div class="range-label">
-                    <span data-i18n="signatureWidthLabel">Signature width</span>
-                    <strong id="signatureWidthValue"></strong>
-                  </div>
-                  <input id="signatureWidthInput" min="300" max="620" step="10" type="range" />
-                </div>
-              </div>
-            </section>
-
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="colorsTitle">Colors</span>
-              </div>
-
-              <div class="palette-stack">
-                <div class="palette-control" data-color-control="accent">
-                  <div class="palette-head">
-                    <span data-i18n="accentColorLabel">Accent color</span>
-                    <code id="accentColorValue"></code>
-                  </div>
-                  <div class="palette-grid" id="accentPalette"></div>
-                </div>
-
-                <div class="palette-control" data-color-control="text">
-                  <div class="palette-head">
-                    <span data-i18n="textColorLabel">Text color</span>
-                    <code id="textColorValue"></code>
-                  </div>
-                  <div class="palette-grid" id="textPalette"></div>
-                </div>
-
-                <div class="palette-control" data-color-control="link">
-                  <div class="palette-head">
-                    <span data-i18n="linkColorLabel">Website link color</span>
-                    <code id="linkColorValue"></code>
-                  </div>
-                  <div class="palette-grid" id="linkPalette"></div>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <div class="editor-tab-panel" data-tab-panel="media">
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="logoTitle">Logo</span>
-              </div>
-
-              <div class="stack">
-                <div class="custom-select" data-select="logoVariant">
-                  <span class="select-label" data-i18n="logoVariantLabel">Logo version</span>
-                  <button class="select-button" id="logoVariantButton" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
-                  <div class="select-menu" id="logoVariantMenu" role="listbox"></div>
-                </div>
-
-                <label class="field">
-                  <span data-i18n="logoUrlLabel">Logo URL</span>
-                  <input id="logoUrlInput" type="url" />
-                </label>
-
-                <div class="range-field">
-                  <div class="range-label">
-                    <span data-i18n="logoSizeLabel">Logo size</span>
-                    <strong id="logoSizeValue"></strong>
-                  </div>
-                  <input id="logoSizeInput" min="40" max="160" step="2" type="range" />
-                </div>
-              </div>
-            </section>
-
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="bannerTitle">Banner</span>
-                <label class="micro-toggle">
-                  <input id="rowBannerInput" type="checkbox" />
-                  <span data-i18n="enabledLabel">Enabled</span>
-                </label>
-              </div>
-
-              <div class="stack">
-                <label class="field">
-                  <span data-i18n="bannerUrlLabel">Banner image URL</span>
-                  <input id="bannerUrlInput" type="url" placeholder="https://..." />
-                </label>
-                <label class="field">
-                  <span data-i18n="bannerLinkLabel">Banner link URL</span>
-                  <input id="bannerLinkInput" type="url" placeholder="https://..." />
-                </label>
-
-                <div class="custom-select" data-select="bannerPosition">
-                  <span class="select-label" data-i18n="bannerPositionLabel">Banner position</span>
-                  <button class="select-button" id="bannerPositionButton" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
-                  <div class="select-menu" id="bannerPositionMenu" role="listbox"></div>
-                </div>
-
-                <div class="range-field">
-                  <div class="range-label">
-                    <span data-i18n="bannerSpacerLabel">Banner spacer</span>
-                    <strong id="bannerSpacerValue"></strong>
-                  </div>
-                  <input id="bannerSpacerInput" min="0" max="32" step="2" type="range" />
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <div class="editor-tab-panel" data-tab-panel="layout">
-            <section class="editor-card">
-              <div class="card-heading">
-                <span data-i18n="rowsTitle">Rows</span>
-              </div>
-
-              <div class="layout-stack">
-                <div class="custom-select" data-select="contactLayout">
-                  <span class="select-label" data-i18n="contactLayoutLabel">Contact layout</span>
-                  <button class="select-button" id="contactLayoutButton" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
-                  <div class="select-menu" id="contactLayoutMenu" role="listbox"></div>
-                </div>
-
-                <div class="row-preset-strip" aria-label="Layout presets">
-                  <button type="button" class="mini-pill" data-row-preset="full" data-i18n="presetFull">Full</button>
-                  <button type="button" class="mini-pill" data-row-preset="compact" data-i18n="presetCompact">Compact</button>
-                  <button type="button" class="mini-pill" data-row-preset="minimal" data-i18n="presetMinimal">Minimal</button>
-                </div>
-              </div>
-
-              <div class="row-toggle-list">
-                <label class="row-switch">
-                  <span data-i18n="rowLogo">Logo</span>
-                  <input id="rowLogoInput" type="checkbox" />
-                </label>
-                <label class="row-switch">
-                  <span data-i18n="rowContact">Contact</span>
-                  <input id="rowContactInput" type="checkbox" />
-                </label>
-                <label class="row-switch">
-                  <span data-i18n="rowAddress">Address</span>
-                  <input id="rowAddressInput" type="checkbox" />
-                </label>
-                <label class="row-switch">
-                  <span data-i18n="rowWebsite">Website</span>
-                  <input id="rowWebsiteInput" type="checkbox" />
-                </label>
-                <label class="row-switch">
-                  <span data-i18n="rowInfo">Info text</span>
-                  <input id="rowInfoInput" type="checkbox" />
-                </label>
-              </div>
-            </section>
-          </div>
-
-          <section class="copy-tray" aria-label="Copy actions">
-            <button class="primary-button" id="copyRenderedButton" type="button" data-i18n="copyRendered">
-              Copy for Gmail
-            </button>
-            <button class="secondary-button" id="copyHtmlButton" type="button" data-i18n="copyHtml">
-              Copy HTML
-            </button>
-            <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
-          </section>
+    <main class="workspace">
+      <form class="editor" id="editor" autocomplete="on" onsubmit="return false">
+        <section class="panel" aria-labelledby="step-brand">
+          <header class="panel__head">
+            <span class="panel__step" aria-hidden="true">1</span>
+            <h2 id="step-brand" data-i18n="stepBrand">Brand</h2>
+          </header>
+          <p class="panel__hint" data-i18n="stepBrandHint">Logo, colours, website and info text follow the brand you pick.</p>
+          <div class="brand-grid" id="brandGrid" role="radiogroup" aria-labelledby="step-brand"></div>
         </section>
 
-        <section class="preview-panel" aria-label="Live preview">
-          <div class="gmail-shell" id="gmailShell">
-            <div class="gmail-top">
-              <div class="gmail-subject" id="emailSubject"></div>
-              <div class="gmail-actions">
-                <div class="viewport-toggle" aria-label="Preview viewport">
-                  <button class="viewport-button is-active" type="button" data-preview-viewport="desktop" data-i18n="desktopView">Desktop</button>
-                  <button class="viewport-button" type="button" data-preview-viewport="mobile" data-i18n="mobileView">Mobile</button>
-                </div>
-                <button class="shuffle-button" id="shuffleEmailButton" type="button" data-i18n-aria="shuffleEmail" aria-label="Shuffle preview email">
-                  <span data-i18n="shuffleButton">New email</span>
-                  <span aria-hidden="true">↻</span>
-                </button>
-              </div>
-            </div>
+        <section class="panel" aria-labelledby="step-you">
+          <header class="panel__head">
+            <span class="panel__step" aria-hidden="true">2</span>
+            <h2 id="step-you" data-i18n="stepYou">Your details</h2>
+          </header>
+          <div class="grid-2">
+            <label class="field">
+              <span data-i18n="nameLabel">Name</span>
+              <input id="nameInput" data-field="name" data-i18n-placeholder="namePlaceholder" autocomplete="name" type="text" />
+            </label>
+            <label class="field">
+              <span data-i18n="titleLabel">Job title</span>
+              <input data-field="title" data-i18n-placeholder="titlePlaceholder" autocomplete="organization-title" type="text" />
+            </label>
+            <label class="field">
+              <span data-i18n="phoneLabel">Phone</span>
+              <input data-field="phone" data-i18n-placeholder="phonePlaceholder" autocomplete="tel" type="tel" />
+            </label>
+            <label class="field">
+              <span data-i18n="emailLabel">Email</span>
+              <input data-field="email" data-i18n-placeholder="emailPlaceholder" autocomplete="email" type="email" />
+            </label>
+          </div>
+          <label class="switch">
+            <input type="checkbox" role="switch" data-toggle="showEmail" />
+            <span class="switch__track" aria-hidden="true"></span>
+            <span data-i18n="showEmailLabel">Show email in the signature</span>
+          </label>
+        </section>
 
-            <div class="gmail-meta">
-              <span class="gmail-avatar" id="previewAvatar">N</span>
+        <section class="panel" aria-labelledby="step-company">
+          <header class="panel__head">
+            <span class="panel__step" aria-hidden="true">3</span>
+            <h2 id="step-company" data-i18n="stepCompany">Company details</h2>
+          </header>
+          <div class="grid-2">
+            <label class="field">
+              <span data-i18n="address1Label">Address</span>
+              <input data-field="address1" autocomplete="off" type="text" />
+            </label>
+            <label class="field">
+              <span data-i18n="address2Label">Postcode and country</span>
+              <input data-field="address2" autocomplete="off" type="text" />
+            </label>
+            <label class="field">
+              <span data-i18n="websiteLabelLabel">Website text</span>
+              <input data-field="websiteLabel" autocomplete="off" type="text" />
+            </label>
+            <label class="field">
+              <span data-i18n="websiteUrlLabel">Website link</span>
+              <input data-field="websiteUrl" autocomplete="off" type="url" />
+            </label>
+          </div>
+          <div class="field">
+            <div class="field__row">
+              <span id="info-label" data-i18n="infoTextLabel">Info text</span>
+              <div class="segmented segmented--small" role="radiogroup" data-choice="infoVariant" aria-labelledby="info-label"></div>
+            </div>
+            <textarea data-field="infoText" rows="3" aria-labelledby="info-label"></textarea>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="step-look">
+          <header class="panel__head">
+            <span class="panel__step" aria-hidden="true">4</span>
+            <h2 id="step-look" data-i18n="stepLook">Appearance</h2>
+            <button class="text-button" id="resetDesignButton" type="button" data-i18n="resetDesign">Reset appearance</button>
+          </header>
+
+          <div class="grid-2">
+            <div class="field">
+              <span id="style-label" data-i18n="styleLabel">Border</span>
+              <div class="segmented" role="radiogroup" data-choice="signatureStyle" aria-labelledby="style-label"></div>
+            </div>
+            <div class="field">
+              <span id="contacts-label" data-i18n="contactLayoutLabel">Contacts</span>
+              <div class="segmented" role="radiogroup" data-choice="contactLayout" aria-labelledby="contacts-label"></div>
+            </div>
+          </div>
+
+          <div class="field" id="logoVariantField">
+            <span id="logo-label" data-i18n="logoVariantLabel">Logo version</span>
+            <div class="segmented segmented--wrap" role="radiogroup" data-choice="logoVariant" aria-labelledby="logo-label"></div>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="field__row"><span data-i18n="logoSizeLabel">Logo size</span><output data-value-for="logoSize"></output></span>
+              <input data-field="logoSize" type="range" min="40" max="160" step="2" />
+            </label>
+            <label class="field">
+              <span class="field__row"><span data-i18n="signatureWidthLabel">Max width</span><output data-value-for="signatureWidth"></output></span>
+              <input data-field="signatureWidth" type="range" min="300" max="620" step="10" />
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="field__row"><span id="accent-label" data-i18n="accentLabel">Accent colour</span><code data-hex-for="accentColor"></code></span>
+            <div class="swatches" role="radiogroup" data-swatches="accentColor" aria-labelledby="accent-label"></div>
+          </div>
+          <div class="field">
+            <span class="field__row"><span id="link-label" data-i18n="linkColorLabel">Link colour</span><code data-hex-for="linkColor"></code></span>
+            <div class="swatches" role="radiogroup" data-swatches="linkColor" aria-labelledby="link-label"></div>
+          </div>
+          <div class="field">
+            <span class="field__row"><span id="text-label" data-i18n="textColorLabel">Text colour</span><code data-hex-for="textColor"></code></span>
+            <div class="swatches" role="radiogroup" data-swatches="textColor" aria-labelledby="text-label"></div>
+          </div>
+        </section>
+
+        <details class="panel panel--more">
+          <summary><span data-i18n="moreOptions">More options</span></summary>
+
+          <fieldset class="field">
+            <legend data-i18n="rowsLabel">Show in signature</legend>
+            <div class="checks">
+              <label class="check"><input type="checkbox" data-row="logo" /><span data-i18n="rowLogo">Logo</span></label>
+              <label class="check"><input type="checkbox" data-row="contact" /><span data-i18n="rowContact">Phone and email</span></label>
+              <label class="check"><input type="checkbox" data-row="address" /><span data-i18n="rowAddress">Address</span></label>
+              <label class="check"><input type="checkbox" data-row="website" /><span data-i18n="rowWebsite">Website</span></label>
+              <label class="check"><input type="checkbox" data-row="info" /><span data-i18n="rowInfo">Info text</span></label>
+              <label class="check"><input type="checkbox" data-row="banner" /><span data-i18n="rowBanner">Banner</span></label>
+            </div>
+          </fieldset>
+
+          <div class="sub-group" id="bannerFields">
+            <h3 data-i18n="bannerTitle">Banner</h3>
+            <div class="grid-2">
+              <label class="field">
+                <span data-i18n="bannerUrlLabel">Banner image URL</span>
+                <input data-field="bannerUrl" type="url" placeholder="https://" />
+              </label>
+              <label class="field">
+                <span data-i18n="bannerLinkLabel">Banner link</span>
+                <input data-field="bannerLink" type="url" placeholder="https://" />
+              </label>
+              <label class="field">
+                <span data-i18n="bannerPositionLabel">Position</span>
+                <select id="bannerPositionInput"></select>
+              </label>
+              <label class="field">
+                <span class="field__row"><span data-i18n="bannerSpacerLabel">Spacing above</span><output data-value-for="bannerSpacer"></output></span>
+                <input data-field="bannerSpacer" type="range" min="0" max="32" step="2" />
+              </label>
+            </div>
+          </div>
+
+          <label class="field" id="logoUrlField">
+            <span data-i18n="logoUrlLabel">Logo image URL</span>
+            <input data-field="logoUrl" type="url" placeholder="https://" />
+            <small class="field__hint" data-i18n="logoUrlHint">Must be a public https:// address.</small>
+          </label>
+        </details>
+      </form>
+
+      <aside class="output" id="output" aria-labelledby="preview-title">
+        <section class="panel panel--preview">
+          <header class="panel__head">
+            <h2 id="preview-title" data-i18n="previewTitle">Preview</h2>
+            <div class="segmented segmented--small" role="radiogroup" data-choice="previewViewport" aria-labelledby="preview-title"></div>
+            <button class="icon-button" id="shuffleEmailButton" type="button" data-i18n-aria="shuffleEmail" aria-label="Try another example email">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M15.5 6.5A6 6 0 1 0 16 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </header>
+
+          <div class="mail" id="previewFrame" data-viewport="desktop">
+            <div class="mail__subject" id="previewSubject"></div>
+            <div class="mail__meta">
+              <span class="mail__avatar" id="previewAvatar" aria-hidden="true">N</span>
               <div>
-                <strong id="previewSenderName">NECom</strong>
-                <span id="previewFrom"></span>
+                <strong id="previewSenderName"></strong> <span class="mail__muted" id="previewSenderEmail"></span>
+                <div class="mail__muted" id="previewTo"></div>
               </div>
             </div>
+            <div class="mail__body" id="previewBody"></div>
+            <div class="mail__signature" id="signaturePreview" aria-label="Signature preview"></div>
+          </div>
 
-            <div class="email-viewport" id="emailViewport">
-              <div class="email-body" id="previewEmailBody"></div>
-              <div class="signature-mount" id="signaturePreview" aria-label="Generated signature preview"></div>
-            </div>
+          <div class="actions">
+            <button class="button button--primary" id="copyRenderedButton" type="button">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 4.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v7A1.5 1.5 0 0 0 5 12.5h.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span data-copy-label data-i18n="copyRendered">Copy signature</span>
+            </button>
+            <button class="button" id="copyHtmlButton" type="button">
+              <span data-copy-label data-i18n="copyHtml">Copy HTML</span>
+            </button>
+            <p class="actions__status" id="copyStatus" role="status" aria-live="polite"></p>
           </div>
         </section>
-      </section>
 
-      <div class="color-popover" id="colorPopover" hidden>
-        <div class="color-popover__top">
-          <strong data-i18n="customColorTitle">Custom color</strong>
-          <button type="button" id="closeColorPopover" aria-label="Close">×</button>
-        </div>
-        <div class="custom-color-preview" id="customColorPreview"></div>
-        <label class="field">
-          <span data-i18n="hexLabel">Hex</span>
-          <input id="customHexInput" maxlength="7" spellcheck="false" />
-        </label>
-        <div class="rgb-sliders">
-          <label><span>R</span><input id="customRedInput" min="0" max="255" type="range" /></label>
-          <label><span>G</span><input id="customGreenInput" min="0" max="255" type="range" /></label>
-          <label><span>B</span><input id="customBlueInput" min="0" max="255" type="range" /></label>
-        </div>
-        <button class="primary-button" id="applyCustomColorButton" type="button" data-i18n="applyColor">Apply color</button>
-      </div>
-
-      <div class="intro-overlay" id="introOverlay" hidden>
-        <div class="intro-mask intro-mask--top" id="introMaskTop" data-intro-close></div>
-        <div class="intro-mask intro-mask--right" id="introMaskRight" data-intro-close></div>
-        <div class="intro-mask intro-mask--bottom" id="introMaskBottom" data-intro-close></div>
-        <div class="intro-mask intro-mask--left" id="introMaskLeft" data-intro-close></div>
-        <div class="intro-spotlight" id="introSpotlight" aria-hidden="true"></div>
-
-        <section class="intro-card" id="introCard" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introBody">
-          <button class="intro-close-button" id="introCloseButton" type="button" data-i18n-aria="closeIntro" aria-label="Close guide">
-            ×
-          </button>
-
-          <p class="intro-kicker" id="introKicker"></p>
-          <h2 id="introTitle"></h2>
-          <p id="introBody"></p>
-          <ul class="intro-checklist" id="introChecklist"></ul>
-          <div class="intro-dots" id="introDots" aria-hidden="true"></div>
-
-          <div class="intro-actions">
-            <button class="intro-link-button" id="introSkipButton" type="button" data-i18n="skipIntro">Skip guide</button>
-            <div class="intro-step-actions">
-              <button class="intro-secondary-button" id="introBackButton" type="button" data-i18n="introBack">Back</button>
-              <button class="intro-primary-button" id="introNextButton" type="button" data-i18n="introNext">Next</button>
-            </div>
-          </div>
+        <section class="panel" aria-labelledby="install-title">
+          <header class="panel__head">
+            <h2 id="install-title" data-i18n="installTitle">Add it to your email</h2>
+          </header>
+          <div class="tabs" id="installTabs" role="tablist" aria-labelledby="install-title"></div>
+          <div class="install" id="installPanel" role="tabpanel"></div>
+          <p class="panel__hint" data-i18n="installNote">After saving, send yourself one test email.</p>
         </section>
-      </div>
+      </aside>
     </main>
+
+    <a class="jump-to-preview" id="jumpToPreview" href="#output"><span data-i18n="jumpToPreview">Preview and copy</span> ↓</a>
   </body>
 </html>

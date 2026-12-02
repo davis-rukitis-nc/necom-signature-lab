@@ -1,11 +1,16 @@
 {
   "name": "necom-email-signature-lab",
-  "version": "1.0.10",
+  "version": "1.2.0",
   "private": true,
-  "description": "Static NECom email signature builder for Cloudflare Pages and Workers.",
+  "type": "module",
+  "description": "Internal NECom email signature builder. Static files on Vercel behind a small password gate.",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "check": "node scripts/check.mjs",
+    "dev": "vercel dev",
+    "deploy:cloudflare": "wrangler deploy"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.1.0"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

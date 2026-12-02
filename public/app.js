@@ -1,6 +1,21 @@
 const STORAGE_KEY = "necom-email-signature-lab-v8";
-const INTRO_STORAGE_KEY = "necom-email-signature-lab-tour-v3";
 const MINIMAL_COLOR = "#d8dada";
+
+// The app lives on an unlisted path under necom.lv. Images in a pasted signature are
+// loaded by the recipient's mail client, so they must be absolute public URLs.
+// Keep the old hosts serving the same files so already-pasted signatures keep working.
+const APP_PATH = "/lab-7k4q2";
+const ASSET_BASE = `https://www.necom.lv${APP_PATH}`;
+const LEGACY_ASSET_HOSTS = ["https://signature-lab.necom.workers.dev"];
+const asset = (file) => `${ASSET_BASE}/${file}`;
+
+// Personal details that older versions shipped as defaults for everyone.
+const LEGACY_PERSONAL_DEFAULTS = {
+  name: "Dāvis Rūķītis",
+  title: "Digital Operations Manager",
+  phone: "+371 260 78809",
+  email: "davis@necom.lv",
+};
 
 const BRAND_PRESETS = [
   {
@@ -15,8 +30,8 @@ const BRAND_PRESETS = [
     cardBg: "#111111",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/necom-black-transp.png",
-      minimal: "/necom-1.png",
+      black: asset("necom-black-transp.png"),
+      minimal: asset("necom-1.png"),
     },
     infoText: {
       en: {
@@ -41,8 +56,8 @@ const BRAND_PRESETS = [
     cardBg: "#cc2128",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/rrm-black-transp.png",
-      minimal: "https://signature-lab.necom.workers.dev/rrm-logo-2.png",
+      black: asset("rrm-black-transp.png"),
+      minimal: asset("rrm-logo-2.png"),
     },
     infoText: {
       en: {
@@ -67,9 +82,9 @@ const BRAND_PRESETS = [
     cardBg: "#fa4100",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/pnr-black.png",
-      minimal: "https://signature-lab.necom.workers.dev/pnr-light.png",
-      orange: "https://signature-lab.necom.workers.dev/pnr-orange.png",
+      black: asset("pnr-black.png"),
+      minimal: asset("pnr-light.png"),
+      orange: asset("pnr-orange.png"),
     },
     infoText: {
       en: {
@@ -94,8 +109,8 @@ const BRAND_PRESETS = [
     cardBg: "#e40521",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/rwch-logo.png",
-      minimal: "https://signature-lab.necom.workers.dev/rwch-logo-1.png",
+      black: asset("rwch-logo.png"),
+      minimal: asset("rwch-logo-1.png"),
     },
     infoText: {
       en: {
@@ -120,8 +135,8 @@ const BRAND_PRESETS = [
     cardBg: "#023047",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/rwf-logo.png",
-      minimal: "https://signature-lab.necom.workers.dev/rwf-logo-1.png",
+      black: asset("rwf-logo.png"),
+      minimal: asset("rwf-logo-1.png"),
     },
     infoText: {
       en: {
@@ -146,10 +161,10 @@ const BRAND_PRESETS = [
     cardBg: "#231F20",
     cardLogoVariant: "minimal",
     logoVariants: {
-      black: "https://signature-lab.necom.workers.dev/bwda-dark.png",
-      minimal: "https://signature-lab.necom.workers.dev/bwda-light.png",
-      darkStars: "https://signature-lab.necom.workers.dev/bwda-dark-stars.png",
-      lightStars: "https://signature-lab.necom.workers.dev/bwda-light-stars.png",
+      black: asset("bwda-dark.png"),
+      minimal: asset("bwda-light.png"),
+      darkStars: asset("bwda-dark-stars.png"),
+      lightStars: asset("bwda-light-stars.png"),
     },
     infoText: {
       en: {
@@ -174,7 +189,7 @@ const BRAND_PRESETS = [
     cardBg: "#f1f1f1",
     cardLogoVariant: "custom",
     logoVariants: {
-      custom: "https://signature-lab.necom.workers.dev/necom-1.png",
+      custom: asset("necom-1.png"),
     },
     infoText: {
       en: {
@@ -351,281 +366,65 @@ Priekā,`,
   ],
 };
 
-const TRANSLATIONS = {
-  en: {
-    reset: "Reset",
-    tabContent: "Content",
-    tabStyle: "Style",
-    tabMedia: "Media",
-    tabLayout: "Layout",
-    personTitle: "Person",
-    detailsTitle: "Details",
-    designTitle: "Design",
-    colorsTitle: "Colors",
-    logoTitle: "Logo",
-    bannerTitle: "Banner",
-    rowsTitle: "Rows",
-    nameLabel: "Name",
-    titleLabel: "Job title",
-    phoneLabel: "Phone",
-    emailLabel: "Email",
-    showEmailLabel: "Show email address",
-    address1Label: "Address line 1",
-    address2Label: "Address line 2",
-    websiteLabelLabel: "Website label",
-    websiteUrlLabel: "Website URL",
-    infoTextLabel: "Info text",
-    infoVariantLabel: "Info length",
-    logoVariantLabel: "Logo version",
-    logoUrlLabel: "Logo URL",
-    logoSizeLabel: "Logo size",
-    signatureStyleLabel: "Signature design",
-    signatureWidthLabel: "Signature width",
-    accentColorLabel: "Accent color",
-    textColorLabel: "Text color",
-    linkColorLabel: "Website link color",
-    contactLayoutLabel: "Contact layout",
-    contactLayoutStacked: "Stacked rows · mobile safe",
-    contactLayoutInline: "One line · compact",
-    bannerUrlLabel: "Banner image URL",
-    bannerLinkLabel: "Banner link URL",
-    bannerPositionLabel: "Banner position",
-    bannerSpacerLabel: "Banner spacer",
-    enabledLabel: "Enabled",
-    presetFull: "Full",
-    presetCompact: "Compact",
-    presetMinimal: "Minimal",
-    rowLogo: "Logo",
-    rowContact: "Contact",
-    rowAddress: "Address",
-    rowWebsite: "Website",
-    rowInfo: "Info text",
-    copyRendered: "Copy for Gmail",
-    copyHtml: "Copy HTML",
-    desktopView: "Desktop",
-    mobileView: "Mobile",
-    shuffleEmail: "New preview email",
-    shuffleButton: "New email",
-    customColorTitle: "Custom color",
-    hexLabel: "Hex",
-    applyColor: "Apply color",
-    copiedRendered: "Signature copied for Gmail.",
-    copiedHtml: "Signature HTML copied.",
-    copiedFallback: "Copied as plain HTML. Your browser blocked rich clipboard access.",
-    copyFailed: "Copy failed. Select the preview and copy manually.",
-    styleLeftBorder: "Left border",
-    styleTopBorder: "Top border",
-    bannerTop: "Top",
-    bannerAfterHeader: "After header",
-    bannerAfterContact: "After contact",
-    bannerBottom: "Bottom",
-    infoShort: "Short",
-    infoFull: "Full",
-    logoBlack: "Black",
-    logoMinimal: "Minimal",
-    logoOrange: "Orange",
-    logoDarkStars: "Dark stars",
-    logoLightStars: "Light stars",
-    logoCustom: "Custom",
-    openIntro: "Open guide",
-    closeIntro: "Close guide",
-    skipIntro: "Skip guide",
-    introBack: "Back",
-    introNext: "Next",
-    introDone: "Start building",
-  },
-  lv: {
-    reset: "Atiestatīt",
-    tabContent: "Saturs",
-    tabStyle: "Stils",
-    tabMedia: "Attēli",
-    tabLayout: "Rindas",
-    personTitle: "Persona",
-    detailsTitle: "Detaļas",
-    designTitle: "Dizains",
-    colorsTitle: "Krāsas",
-    logoTitle: "Logo",
-    bannerTitle: "Baneris",
-    rowsTitle: "Rindas",
-    nameLabel: "Vārds",
-    titleLabel: "Amats",
-    phoneLabel: "Telefons",
-    emailLabel: "E-pasts",
-    showEmailLabel: "Rādīt e-pasta adresi",
-    address1Label: "Adrese 1",
-    address2Label: "Adrese 2",
-    websiteLabelLabel: "Mājaslapas teksts",
-    websiteUrlLabel: "Mājaslapas saite",
-    infoTextLabel: "Info teksts",
-    infoVariantLabel: "Info garums",
-    logoVariantLabel: "Logo versija",
-    logoUrlLabel: "Logo URL",
-    logoSizeLabel: "Logo izmērs",
-    signatureStyleLabel: "Paraksta dizains",
-    signatureWidthLabel: "Paraksta platums",
-    accentColorLabel: "Akcenta krāsa",
-    textColorLabel: "Teksta krāsa",
-    linkColorLabel: "Mājaslapas saites krāsa",
-    contactLayoutLabel: "Kontaktu izkārtojums",
-    contactLayoutStacked: "Rindās · droši telefonā",
-    contactLayoutInline: "Vienā rindā · kompakti",
-    bannerUrlLabel: "Banera attēla URL",
-    bannerLinkLabel: "Banera saite",
-    bannerPositionLabel: "Banera pozīcija",
-    bannerSpacerLabel: "Banera atstarpe",
-    enabledLabel: "Ieslēgts",
-    presetFull: "Pilns",
-    presetCompact: "Īss",
-    presetMinimal: "Minimāls",
-    rowLogo: "Logo",
-    rowContact: "Kontakti",
-    rowAddress: "Adrese",
-    rowWebsite: "Mājaslapa",
-    rowInfo: "Info teksts",
-    copyRendered: "Kopēt Gmail",
-    copyHtml: "Kopēt HTML",
-    desktopView: "Dators",
-    mobileView: "Mobilais",
-    shuffleEmail: "Jauns piemēra e-pasts",
-    shuffleButton: "Jauns epasts",
-    customColorTitle: "Pielāgota krāsa",
-    hexLabel: "Hex",
-    applyColor: "Lietot krāsu",
-    copiedRendered: "Paraksts nokopēts Gmail lietošanai.",
-    copiedHtml: "Paraksta HTML nokopēts.",
-    copiedFallback: "Nokopēts kā HTML teksts. Pārlūks bloķēja rich clipboard piekļuvi.",
-    copyFailed: "Kopēšana neizdevās. Iezīmē priekšskatījumu un kopē manuāli.",
-    styleLeftBorder: "Kreisā līnija",
-    styleTopBorder: "Augšējā līnija",
-    bannerTop: "Augšā",
-    bannerAfterHeader: "Pēc galvenes",
-    bannerAfterContact: "Pēc kontaktiem",
-    bannerBottom: "Apakšā",
-    infoShort: "Īss",
-    infoFull: "Pilns",
-    logoBlack: "Melns",
-    logoMinimal: "Minimāls",
-    logoOrange: "Oranžs",
-    logoDarkStars: "Tumšas zvaigznes",
-    logoLightStars: "Gaišas zvaigznes",
-    logoCustom: "Pielāgots",
-    openIntro: "Atvērt pamācību",
-    closeIntro: "Aizvērt pamācību",
-    skipIntro: "Izlaist pamācību",
-    introBack: "Atpakaļ",
-    introNext: "Tālāk",
-    introDone: "Sākt veidot",
-  },
-};
-
-
-const INTRO_STEPS = {
+const PASTE_GUIDE = {
   en: [
     {
-      title: "Choose the brand.",
-      body: "Start here: choose NECom or an event. The logo, colors, website and info text update in one click.",
-      bullets: ["+ creates a custom brand.", "The minimal logo is selected by default."],
-      target: "#presetGrid",
-      placement: "right",
+      client: "Gmail",
+      steps: [
+        "Open Gmail in a browser, click the gear icon, then See all settings.",
+        "In General, scroll to Signature and click Create new.",
+        "Paste with Ctrl+V (Cmd+V on Mac).",
+        "Pick it under Signature defaults for new emails and replies.",
+        "Scroll down and click Save Changes.",
+      ],
     },
     {
-      title: "Add the person.",
-      body: "Type the name, title, phone and email. The preview updates instantly, so this is where most people should start.",
-      bullets: ["Show the email address only when it is needed.", "Check long names and emails in Mobile preview."],
-      target: ".editor-tab-panel[data-tab-panel='content'] .editor-card",
-      tab: "content",
-      placement: "right",
+      client: "Outlook",
+      steps: [
+        "New Outlook and Outlook on the web: Settings, Account, Signatures.",
+        "Classic Outlook for Windows: File, Options, Mail, Signatures.",
+        "Outlook for Mac: Outlook menu, Settings, Signatures.",
+        "Create a new signature, paste it, set it as default and save.",
+      ],
     },
     {
-      title: "Style the signature.",
-      body: "Open Style to choose Left border or Top border, adjust width, text color and the website link color.",
-      bullets: ["Left border and Top border are the only signature styles.", "Link color changes only the website link."],
-      target: ".editor-tab[data-tab-target='style']",
-      placement: "bottom",
-    },
-    {
-      title: "Pick safe colors.",
-      body: "Start with the prepared brand colors. Use the custom picker only for non-brand cases.",
-      bullets: ["Accent color controls borders and main visual details.", "Website link color is separate for contrast."],
-      target: "#accentPalette",
-      tab: "style",
-      placement: "right",
-    },
-    {
-      title: "Make it mobile safe.",
-      body: "In Layout, choose visible rows and how contact details should behave. Stacked rows are safest for Gmail on phones.",
-      bullets: ["One line is useful for compact desktop signatures.", "Stacked rows are better for long emails and mobile safety."],
-      target: "#contactLayoutButton",
-      tab: "layout",
-      placement: "right",
-    },
-    {
-      title: "Preview before copy.",
-      body: "Switch between Desktop and Mobile before copying. Use New email to test different real-looking email lengths.",
-      bullets: ["Mobile preview catches contact wrapping issues fastest.", "New email helps spot awkward spacing."],
-      target: ".gmail-actions",
-      placement: "left",
-    },
-    {
-      title: "Copy for Gmail.",
-      body: "Use Copy for Gmail, then paste into Gmail signature settings. Copy HTML is mostly for technical checks.",
-      bullets: ["Send yourself one test email before using it daily.", "For normal team use, choose Copy for Gmail."],
-      target: ".copy-tray",
-      placement: "top",
+      client: "Apple Mail",
+      steps: [
+        "Mail menu, Settings, Signatures. Select your account and click +.",
+        "Untick Always match my default message font.",
+        "Paste the signature into the right-hand box.",
+        "If logos do not show, copy again from Safari and paste once more.",
+      ],
     },
   ],
   lv: [
     {
-      title: "Izvēlies zīmolu.",
-      body: "Sāc šeit: izvēlies NECom vai pasākumu. Logo, krāsas, mājaslapa un info teksts nomainās ar vienu klikšķi.",
-      bullets: ["+ izveido pielāgotu zīmolu.", "Minimālais logo ir izvēlēts pēc noklusējuma."],
-      target: "#presetGrid",
-      placement: "right",
+      client: "Gmail",
+      steps: [
+        "Atver Gmail pārlūkā, spied zobrata ikonu un See all settings.",
+        "Cilnē General atrodi Signature un spied Create new.",
+        "Ielīmē ar Ctrl+V (Mac: Cmd+V).",
+        "Sadaļā Signature defaults izvēlies to jauniem e-pastiem un atbildēm.",
+        "Lapas apakšā spied Save Changes.",
+      ],
     },
     {
-      title: "Pievieno personu.",
-      body: "Ievadi vārdu, amatu, telefonu un e-pastu. Priekšskatījums atjaunojas uzreiz, tāpēc šī ir galvenā darba vieta.",
-      bullets: ["E-pasta adresi rādi tikai tad, ja tā vajadzīga.", "Garus vārdus un e-pastus pārbaudi mobilajā skatā."],
-      target: ".editor-tab-panel[data-tab-panel='content'] .editor-card",
-      tab: "content",
-      placement: "right",
+      client: "Outlook",
+      steps: [
+        "Jaunais Outlook un Outlook pārlūkā: Settings, Account, Signatures.",
+        "Klasiskais Outlook Windows: File, Options, Mail, Signatures.",
+        "Outlook Mac: Outlook izvēlne, Settings, Signatures.",
+        "Izveido jaunu parakstu, ielīmē, iestati kā noklusējumu un saglabā.",
+      ],
     },
     {
-      title: "Noformē parakstu.",
-      body: "Atver Stilu, lai izvēlētos Kreiso malu vai Augšējo malu, platumu, teksta krāsu un mājaslapas saites krāsu.",
-      bullets: ["Pieejami tikai Kreisā mala un Augšējā mala.", "Saites krāsa maina tikai mājaslapas saiti."],
-      target: ".editor-tab[data-tab-target='style']",
-      placement: "bottom",
-    },
-    {
-      title: "Izvēlies drošas krāsas.",
-      body: "Sāc ar sagatavotajām zīmola krāsām. Pielāgoto krāsu lieto tikai īpašos ārpus zīmola gadījumos.",
-      bullets: ["Akcenta krāsa kontrolē līnijas un galvenās detaļas.", "Mājaslapas saites krāsa ir atsevišķa kontrastam."],
-      target: "#accentPalette",
-      tab: "style",
-      placement: "right",
-    },
-    {
-      title: "Sakārto mobilo skatu.",
-      body: "Sadaļā Rindas izvēlies redzamās rindas un kontaktu izkārtojumu. Rindās ir drošākā izvēle Gmail telefonā.",
-      bullets: ["Vienā rindā der kompaktam desktop parakstam.", "Rindās ir labāk gariem e-pastiem un mobilajai drošībai."],
-      target: "#contactLayoutButton",
-      tab: "layout",
-      placement: "right",
-    },
-    {
-      title: "Pārbaudi pirms kopēšanas.",
-      body: "Pirms kopēšanas pārslēdz Dators un Mobilais. Jauns epasts palīdz testēt dažādus e-pasta garumus.",
-      bullets: ["Mobilais skats visātrāk parāda kontaktu aplaušanas problēmas.", "Jauns epasts palīdz pamanīt neveiklas atstarpes."],
-      target: ".gmail-actions",
-      placement: "left",
-    },
-    {
-      title: "Kopē Gmail.",
-      body: "Izmanto Kopēt Gmail un ielīmē Gmail paraksta iestatījumos. Kopēt HTML vairāk domāts tehniskai pārbaudei.",
-      bullets: ["Pirms ikdienas lietošanas nosūti sev testa e-pastu.", "Komandas ikdienai izmanto Kopēt Gmail."],
-      target: ".copy-tray",
-      placement: "top",
+      client: "Apple Mail",
+      steps: [
+        "Mail izvēlne, Settings, Signatures. Izvēlies kontu un spied +.",
+        "Noņem ķeksi Always match my default message font.",
+        "Ielīmē parakstu labajā laukā.",
+        "Ja logo nerādās, nokopē vēlreiz no Safari un ielīmē no jauna.",
+      ],
     },
   ],
 };
@@ -634,10 +433,10 @@ const DEFAULT_STATE = {
   language: "en",
   previewViewport: "desktop",
   brandId: "necom",
-  name: "Dāvis Rūķītis",
-  title: "Digital Operations Manager",
-  phone: "+371 260 78809",
-  email: "davis@necom.lv",
+  name: "",
+  title: "",
+  phone: "",
+  email: "",
   showEmail: false,
   address1: "Brīvības iela 40-34, Rīga",
   address2: "LV-1050, Latvia",
@@ -669,7 +468,170 @@ const DEFAULT_STATE = {
   activeEmailIndex: 0,
 };
 
-const SELECT_DEFS = {
+const TRANSLATIONS = {
+  en: {
+    appTitle: "Email signature",
+    language: "Language",
+    stepBrand: "Brand",
+    stepBrandHint: "Logo, colours, website and info text follow the brand you pick.",
+    stepYou: "Your details",
+    stepCompany: "Company details",
+    stepLook: "Appearance",
+    moreOptions: "More options",
+    nameLabel: "Name",
+    titleLabel: "Job title",
+    phoneLabel: "Phone",
+    emailLabel: "Email",
+    showEmailLabel: "Show email in the signature",
+    address1Label: "Address",
+    address2Label: "Postcode and country",
+    websiteLabelLabel: "Website text",
+    websiteUrlLabel: "Website link",
+    infoTextLabel: "Info text",
+    infoShort: "Short",
+    infoFull: "Full",
+    styleLabel: "Border",
+    styleLeftBorder: "Left",
+    styleTopBorder: "Top",
+    contactLayoutLabel: "Contacts",
+    contactLayoutStacked: "Stacked",
+    contactLayoutInline: "One line",
+    logoVariantLabel: "Logo version",
+    logoBlack: "Black",
+    logoMinimal: "Minimal",
+    logoOrange: "Orange",
+    logoDarkStars: "Dark stars",
+    logoLightStars: "Light stars",
+    logoCustom: "Custom",
+    logoSizeLabel: "Logo size",
+    signatureWidthLabel: "Max width",
+    accentLabel: "Accent colour",
+    linkColorLabel: "Link colour",
+    textColorLabel: "Text colour",
+    customColor: "Pick another colour",
+    rowsLabel: "Show in signature",
+    rowLogo: "Logo",
+    rowContact: "Phone and email",
+    rowAddress: "Address",
+    rowWebsite: "Website",
+    rowInfo: "Info text",
+    rowBanner: "Banner",
+    bannerTitle: "Banner",
+    bannerUrlLabel: "Banner image URL",
+    bannerLinkLabel: "Banner link",
+    bannerPositionLabel: "Position",
+    bannerTop: "Top",
+    bannerAfterHeader: "After name",
+    bannerAfterContact: "After contacts",
+    bannerBottom: "Bottom",
+    bannerSpacerLabel: "Spacing above",
+    logoUrlLabel: "Logo image URL",
+    logoUrlHint: "Must be a public https:// address, or the logo will not show for recipients.",
+    resetDesign: "Reset appearance",
+    previewTitle: "Preview",
+    desktopView: "Desktop",
+    mobileView: "Mobile",
+    shuffleEmail: "Try another example email",
+    copyRendered: "Copy signature",
+    copyHtml: "Copy HTML",
+    copiedShort: "Copied",
+    copiedRendered: "Copied. Now paste it into your email signature settings.",
+    copiedHtml: "HTML copied.",
+    copiedFallback: "Copied as HTML text. Your browser blocked rich copying.",
+    copyFailed: "Copy failed. Select the preview and copy it manually.",
+    nameMissing: "Add your name first, then copy.",
+    installTitle: "Add it to your email",
+    installNote: "After saving, send yourself one test email.",
+    namePlaceholder: "Your name",
+    titlePlaceholder: "Your job title",
+    phonePlaceholder: "+371 2000 0000",
+    emailPlaceholder: "name@necom.lv",
+    toMe: "to me",
+    jumpToPreview: "Preview and copy",
+  },
+  lv: {
+    appTitle: "E-pasta paraksts",
+    language: "Valoda",
+    stepBrand: "Zīmols",
+    stepBrandHint: "Logo, krāsas, mājaslapa un info teksts mainās līdz ar zīmolu.",
+    stepYou: "Tavi dati",
+    stepCompany: "Uzņēmuma dati",
+    stepLook: "Izskats",
+    moreOptions: "Papildu iestatījumi",
+    nameLabel: "Vārds",
+    titleLabel: "Amats",
+    phoneLabel: "Telefons",
+    emailLabel: "E-pasts",
+    showEmailLabel: "Rādīt e-pastu parakstā",
+    address1Label: "Adrese",
+    address2Label: "Pasta indekss un valsts",
+    websiteLabelLabel: "Mājaslapas teksts",
+    websiteUrlLabel: "Mājaslapas saite",
+    infoTextLabel: "Info teksts",
+    infoShort: "Īss",
+    infoFull: "Pilns",
+    styleLabel: "Mala",
+    styleLeftBorder: "Kreisā",
+    styleTopBorder: "Augšējā",
+    contactLayoutLabel: "Kontakti",
+    contactLayoutStacked: "Rindās",
+    contactLayoutInline: "Vienā rindā",
+    logoVariantLabel: "Logo versija",
+    logoBlack: "Melns",
+    logoMinimal: "Minimāls",
+    logoOrange: "Oranžs",
+    logoDarkStars: "Tumšas zvaigznes",
+    logoLightStars: "Gaišas zvaigznes",
+    logoCustom: "Pielāgots",
+    logoSizeLabel: "Logo izmērs",
+    signatureWidthLabel: "Maks. platums",
+    accentLabel: "Akcenta krāsa",
+    linkColorLabel: "Saites krāsa",
+    textColorLabel: "Teksta krāsa",
+    customColor: "Izvēlēties citu krāsu",
+    rowsLabel: "Rādīt parakstā",
+    rowLogo: "Logo",
+    rowContact: "Telefonu un e-pastu",
+    rowAddress: "Adresi",
+    rowWebsite: "Mājaslapu",
+    rowInfo: "Info tekstu",
+    rowBanner: "Baneri",
+    bannerTitle: "Baneris",
+    bannerUrlLabel: "Banera attēla URL",
+    bannerLinkLabel: "Banera saite",
+    bannerPositionLabel: "Novietojums",
+    bannerTop: "Augšā",
+    bannerAfterHeader: "Pēc vārda",
+    bannerAfterContact: "Pēc kontaktiem",
+    bannerBottom: "Apakšā",
+    bannerSpacerLabel: "Atstarpe virs",
+    logoUrlLabel: "Logo attēla URL",
+    logoUrlHint: "Jābūt publiskai https:// adresei, citādi saņēmējiem logo nerādīsies.",
+    resetDesign: "Atiestatīt izskatu",
+    previewTitle: "Priekšskatījums",
+    desktopView: "Dators",
+    mobileView: "Telefons",
+    shuffleEmail: "Cits piemēra e-pasts",
+    copyRendered: "Kopēt parakstu",
+    copyHtml: "Kopēt HTML",
+    copiedShort: "Nokopēts",
+    copiedRendered: "Nokopēts. Tagad ielīmē to e-pasta paraksta iestatījumos.",
+    copiedHtml: "HTML nokopēts.",
+    copiedFallback: "Nokopēts kā HTML teksts. Pārlūks bloķēja pilno kopēšanu.",
+    copyFailed: "Kopēšana neizdevās. Iezīmē priekšskatījumu un nokopē to pats.",
+    nameMissing: "Vispirms ieraksti savu vārdu.",
+    installTitle: "Pievieno parakstu e-pastam",
+    installNote: "Pēc saglabāšanas nosūti sev testa e-pastu.",
+    namePlaceholder: "Vārds Uzvārds",
+    titlePlaceholder: "Amats",
+    phonePlaceholder: "+371 2000 0000",
+    emailPlaceholder: "vards@necom.lv",
+    toMe: "man",
+    jumpToPreview: "Priekšskatījums un kopēšana",
+  },
+};
+
+const CHOICES = {
   signatureStyle: [
     { value: "leftBorder", labelKey: "styleLeftBorder" },
     { value: "topBorder", labelKey: "styleTopBorder" },
@@ -678,120 +640,343 @@ const SELECT_DEFS = {
     { value: "stacked", labelKey: "contactLayoutStacked" },
     { value: "inline", labelKey: "contactLayoutInline" },
   ],
-  bannerPosition: [
-    { value: "top", labelKey: "bannerTop" },
-    { value: "afterHeader", labelKey: "bannerAfterHeader" },
-    { value: "afterContact", labelKey: "bannerAfterContact" },
-    { value: "bottom", labelKey: "bannerBottom" },
-  ],
   infoVariant: [
     { value: "short", labelKey: "infoShort" },
     { value: "full", labelKey: "infoFull" },
   ],
+  previewViewport: [
+    { value: "desktop", labelKey: "desktopView" },
+    { value: "mobile", labelKey: "mobileView" },
+  ],
+  language: [
+    { value: "en", label: "EN" },
+    { value: "lv", label: "LV" },
+  ],
 };
+
+const BANNER_POSITIONS = [
+  { value: "top", labelKey: "bannerTop" },
+  { value: "afterHeader", labelKey: "bannerAfterHeader" },
+  { value: "afterContact", labelKey: "bannerAfterContact" },
+  { value: "bottom", labelKey: "bannerBottom" },
+];
+
+const APPEARANCE_KEYS = ["signatureStyle", "contactLayout", "logoSize", "signatureWidth", "rows", "bannerPosition", "bannerSpacer"];
 
 const elements = {};
 let state = loadState();
-let activeCustomColorTarget = "accent";
-let introStepIndex = 0;
+let activeInstallClient = 0;
 
 document.addEventListener("DOMContentLoaded", () => {
-  bindElements();
-  renderPresetButtons();
-  renderPalettes();
+  document.querySelectorAll("[id]").forEach((node) => {
+    elements[node.id] = node;
+  });
+  renderBrandTiles();
   bindEvents();
-  applyStateToControls();
-  renderAll();
-  initIntro();
+  render();
 });
 
-function bindElements() {
-  const ids = [
-    "presetGrid",
-    "resetButton",
-    "nameInput",
-    "titleInput",
-    "phoneInput",
-    "emailInput",
-    "showEmailInput",
-    "address1Input",
-    "address2Input",
-    "websiteLabelInput",
-    "websiteUrlInput",
-    "infoVariantButton",
-    "infoVariantMenu",
-    "infoTextInput",
-    "logoVariantButton",
-    "logoVariantMenu",
-    "logoUrlInput",
-    "logoSizeValue",
-    "logoSizeInput",
-    "signatureStyleButton",
-    "signatureStyleMenu",
-    "contactLayoutButton",
-    "contactLayoutMenu",
-    "accentPalette",
-    "accentColorValue",
-    "textPalette",
-    "textColorValue",
-    "linkPalette",
-    "linkColorValue",
-    "signatureWidthValue",
-    "signatureWidthInput",
-    "bannerUrlInput",
-    "bannerLinkInput",
-    "bannerPositionButton",
-    "bannerPositionMenu",
-    "bannerSpacerValue",
-    "bannerSpacerInput",
-    "rowLogoInput",
-    "rowContactInput",
-    "rowAddressInput",
-    "rowWebsiteInput",
-    "rowInfoInput",
-    "rowBannerInput",
-    "copyRenderedButton",
-    "copyHtmlButton",
-    "copyStatus",
-    "emailSubject",
-    "shuffleEmailButton",
-    "previewAvatar",
-    "previewSenderName",
-    "previewFrom",
-    "previewEmailBody",
-    "signaturePreview",
-    "emailViewport",
-    "colorPopover",
-    "customColorPreview",
-    "customHexInput",
-    "customRedInput",
-    "customGreenInput",
-    "customBlueInput",
-    "applyCustomColorButton",
-    "closeColorPopover",
-    "introOpenButton",
-    "introOverlay",
-    "introCard",
-    "introSpotlight",
-    "introMaskTop",
-    "introMaskRight",
-    "introMaskBottom",
-    "introMaskLeft",
-    "introCloseButton",
-    "introKicker",
-    "introTitle",
-    "introBody",
-    "introChecklist",
-    "introDots",
-    "introSkipButton",
-    "introBackButton",
-    "introNextButton",
-  ];
+// ---------------------------------------------------------------------------
+// State helpers
 
-  ids.forEach((id) => {
-    elements[id] = document.getElementById(id);
+function t(key) {
+  return TRANSLATIONS[state.language]?.[key] ?? TRANSLATIONS.en[key] ?? key;
+}
+
+function currentBrand() {
+  return BRAND_PRESETS.find((brand) => brand.id === state.brandId) || BRAND_PRESETS[0];
+}
+
+function getBrandLogo(brand) {
+  return brand.logoVariants[brand.cardLogoVariant] || Object.values(brand.logoVariants)[0];
+}
+
+function update(changes) {
+  Object.assign(state, changes);
+  saveState();
+  render();
+}
+
+function applyBrand(brandId) {
+  const brand = BRAND_PRESETS.find((item) => item.id === brandId);
+  if (!brand) return;
+
+  update({
+    brandId: brand.id,
+    websiteLabel: brand.websiteLabel,
+    websiteUrl: brand.websiteUrl,
+    accentColor: brand.accentColor,
+    textColor: brand.textColor,
+    linkColor: brand.linkColor || brand.accentColor,
+    logoVariant: brand.cardLogoVariant,
+    logoUrl: getBrandLogo(brand),
+    infoText: getBrandInfoText(brand, state.language, state.infoVariant),
   });
 }
+
+function resetAppearance() {
+  const defaults = structuredClone(DEFAULT_STATE);
+  APPEARANCE_KEYS.forEach((key) => {
+    state[key] = defaults[key];
+  });
+  applyBrand(state.brandId);
+}
+
+// ---------------------------------------------------------------------------
+// Events
+
+function bindEvents() {
+  document.addEventListener("input", (event) => {
+    const field = event.target.dataset.field;
+    if (field) {
+      const value = event.target.type === "range" ? Number(event.target.value) : event.target.value;
+      update({ [field]: value });
+      return;
+    }
+
+    const colorTarget = event.target.dataset.customColor;
+    if (colorTarget) {
+      update({ [colorTarget]: normalizeHex(event.target.value) });
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    const { row, toggle } = event.target.dataset;
+    if (row) {
+      update({ rows: { ...state.rows, [row]: event.target.checked } });
+    } else if (toggle) {
+      update({ [toggle]: event.target.checked });
+    } else if (event.target.id === "bannerPositionInput") {
+      update({ bannerPosition: event.target.value });
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-choice-value]");
+    if (choice) {
+      handleChoice(choice.closest("[data-choice]").dataset.choice, choice.dataset.choiceValue);
+      return;
+    }
+
+    const swatch = event.target.closest("[data-swatch]");
+    if (swatch) {
+      update({ [swatch.closest("[data-swatches]").dataset.swatches]: swatch.dataset.swatch });
+      return;
+    }
+
+    const brand = event.target.closest("[data-brand-id]");
+    if (brand) {
+      applyBrand(brand.dataset.brandId);
+      return;
+    }
+
+    const installTab = event.target.closest("[data-install-index]");
+    if (installTab) {
+      activeInstallClient = Number(installTab.dataset.installIndex);
+      renderInstallGuide();
+    }
+  });
+
+  elements.copyRenderedButton.addEventListener("click", copyRenderedSignature);
+  elements.copyHtmlButton.addEventListener("click", copyHtmlSignature);
+  elements.shuffleEmailButton.addEventListener("click", shuffleEmail);
+  elements.resetDesignButton.addEventListener("click", resetAppearance);
+  elements.installTabs.addEventListener("keydown", handleInstallTabKeys);
+
+  // On narrow screens the preview sits below the form; hide the shortcut once it is in view.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      elements.jumpToPreview.classList.toggle("is-hidden", entry.isIntersecting);
+    }).observe(elements.output);
+  }
+}
+
+function handleChoice(name, value) {
+  if (name === "language") {
+    const brand = currentBrand();
+    update({ language: value, activeEmailIndex: 0, infoText: getBrandInfoText(brand, value, state.infoVariant) });
+  } else if (name === "infoVariant") {
+    update({ infoVariant: value, infoText: getCurrentBrandInfoText(value) });
+  } else if (name === "logoVariant") {
+    update({ logoVariant: value, logoUrl: currentBrand().logoVariants[value] || state.logoUrl });
+  } else {
+    update({ [name]: value });
+  }
+}
+
+function handleInstallTabKeys(event) {
+  if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  const count = (PASTE_GUIDE[state.language] || PASTE_GUIDE.en).length;
+  activeInstallClient = (activeInstallClient + (event.key === "ArrowRight" ? 1 : count - 1)) % count;
+  renderInstallGuide();
+  elements.installTabs.querySelector(`[data-install-index="${activeInstallClient}"]`)?.focus();
+}
+
+// ---------------------------------------------------------------------------
+// Rendering
+
+function render() {
+  document.documentElement.lang = state.language;
+  translateStaticText();
+  syncFields();
+  renderChoices();
+  renderSwatches();
+  renderBrandState();
+  renderInstallGuide();
+  renderPreview();
+}
+
+function translateStaticText() {
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    node.textContent = t(node.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+    node.setAttribute("aria-label", t(node.dataset.i18nAria));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    node.setAttribute("placeholder", t(node.dataset.i18nPlaceholder));
+  });
+  document.title = `${t("appTitle")} · NECom`;
+}
+
+// Only touch inputs whose value differs, so the caret never jumps while typing.
+function syncFields() {
+  document.querySelectorAll("[data-field]").forEach((input) => {
+    const value = String(state[input.dataset.field] ?? "");
+    if (input.value !== value) input.value = value;
+  });
+  document.querySelectorAll("[data-row]").forEach((input) => {
+    input.checked = Boolean(state.rows[input.dataset.row]);
+  });
+  document.querySelectorAll("[data-toggle]").forEach((input) => {
+    input.checked = Boolean(state[input.dataset.toggle]);
+  });
+  document.querySelectorAll("[data-value-for]").forEach((node) => {
+    node.textContent = `${state[node.dataset.valueFor]}px`;
+  });
+
+  const position = elements.bannerPositionInput;
+  position.innerHTML = BANNER_POSITIONS.map(
+    (option) => `<option value="${option.value}">${escapeHtml(t(option.labelKey))}</option>`,
+  ).join("");
+  position.value = state.bannerPosition;
+
+  elements.bannerFields.hidden = !state.rows.banner;
+}
+
+function renderChoices() {
+  const logoOptions = Object.keys(currentBrand().logoVariants).map((key) => ({
+    value: key,
+    labelKey: `logo${capitalize(key)}`,
+  }));
+  const groups = { ...CHOICES, logoVariant: logoOptions };
+
+  document.querySelectorAll("[data-choice]").forEach((group) => {
+    const name = group.dataset.choice;
+    const options = groups[name] || [];
+    group.hidden = options.length < 2;
+    group.innerHTML = options
+      .map((option) => {
+        const selected = String(state[name]) === option.value;
+        return `<button type="button" role="radio" aria-checked="${selected}" data-choice-value="${option.value}">${escapeHtml(option.label || t(option.labelKey))}</button>`;
+      })
+      .join("");
+  });
+
+  elements.logoVariantField.hidden = logoOptions.length < 2;
+}
+
+function renderSwatches() {
+  const sets = { accentColor: BRAND_COLORS, linkColor: LINK_COLORS, textColor: TEXT_COLORS };
+
+  Object.entries(sets).forEach(([key, colors]) => {
+    const container = document.querySelector(`[data-swatches="${key}"]`);
+    const current = normalizeHex(state[key]);
+    const isPreset = colors.some((color) => normalizeHex(color.value) === current);
+
+    container.innerHTML = `
+      ${colors
+        .map(({ label, value }) => {
+          const selected = normalizeHex(value) === current;
+          return `<button type="button" class="swatch" role="radio" aria-checked="${selected}" title="${escapeAttribute(label)}" aria-label="${escapeAttribute(label)}" data-swatch="${normalizeHex(value)}" style="--swatch:${normalizeHex(value)}"></button>`;
+        })
+        .join("")}
+      <label class="swatch swatch--custom" title="${escapeAttribute(t("customColor"))}" aria-checked="${!isPreset}" style="--swatch:${current}">
+        <span class="visually-hidden">${escapeHtml(t("customColor"))}</span>
+        <input type="color" data-custom-color="${key}" value="${current}" />
+      </label>
+    `;
+
+    document.querySelector(`[data-hex-for="${key}"]`).textContent = current;
+  });
+}
+
+function renderBrandTiles() {
+  elements.brandGrid.innerHTML = BRAND_PRESETS.map((brand) => {
+    const logo =
+      brand.id === "custom"
+        ? `<span class="brand-tile__plus" aria-hidden="true">+</span>`
+        : `<img src="${escapeAttribute(getBrandLogo(brand))}" alt="" loading="lazy" />`;
+    return `
+      <button type="button" class="brand-tile${brand.id === "custom" ? " brand-tile--custom" : ""}" role="radio" data-brand-id="${brand.id}" style="--tile-bg:${brand.cardBg}">
+        <span class="brand-tile__mark">${logo}</span>
+        <span class="brand-tile__name">${escapeHtml(brand.shortName)}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderBrandState() {
+  document.querySelectorAll("[data-brand-id]").forEach((tile) => {
+    const selected = tile.dataset.brandId === state.brandId;
+    tile.setAttribute("aria-checked", String(selected));
+    tile.title = BRAND_PRESETS.find((brand) => brand.id === tile.dataset.brandId)?.name || "";
+  });
+  elements.logoUrlField.hidden = state.brandId !== "custom";
+}
+
+function renderInstallGuide() {
+  const guide = PASTE_GUIDE[state.language] || PASTE_GUIDE.en;
+  activeInstallClient = Math.min(activeInstallClient, guide.length - 1);
+
+  elements.installTabs.innerHTML = guide
+    .map(({ client }, index) => {
+      const selected = index === activeInstallClient;
+      return `<button type="button" role="tab" id="install-tab-${index}" aria-controls="installPanel" aria-selected="${selected}" tabindex="${selected ? 0 : -1}" data-install-index="${index}">${escapeHtml(client)}</button>`;
+    })
+    .join("");
+
+  elements.installPanel.setAttribute("aria-labelledby", `install-tab-${activeInstallClient}`);
+  elements.installPanel.innerHTML = `<ol>${guide[activeInstallClient].steps
+    .map((step) => `<li>${escapeHtml(step)}</li>`)
+    .join("")}</ol>`;
+}
+
+function renderPreview() {
+  const examples = EMAIL_EXAMPLES[state.language] || EMAIL_EXAMPLES.en;
+  const example = examples[state.activeEmailIndex % examples.length];
+  const senderName = state.name.trim() || t("namePlaceholder");
+  const senderEmail = state.email.trim() || t("emailPlaceholder");
+
+  elements.previewSubject.textContent = example.subject;
+  elements.previewSenderName.textContent = senderName;
+  elements.previewSenderEmail.textContent = `<${senderEmail}>`;
+  elements.previewTo.textContent = t("toMe");
+  elements.previewAvatar.textContent = senderName.trim().charAt(0).toUpperCase() || "N";
+  elements.previewAvatar.style.background = sanitizeColor(state.accentColor, "#b59a71");
+  elements.previewAvatar.style.color = isLightColor(sanitizeColor(state.accentColor, "#b59a71")) ? "#111111" : "#ffffff";
+  elements.previewBody.textContent = example.text;
+  elements.previewFrame.dataset.viewport = state.previewViewport;
+  elements.signaturePreview.innerHTML = buildSignatureHtml({ editable: true });
+}
+
+function shuffleEmail() {
+  const examples = EMAIL_EXAMPLES[state.language] || EMAIL_EXAMPLES.en;
+  update({ activeEmailIndex: (state.activeEmailIndex + 1) % examples.length });
+}
+
+// ---------------------------------------------------------------------------
+// Saved state (shared key with v1.0 so people keep their details)
 
 function loadState() {
   try {
@@ -831,837 +1016,39 @@ function loadState() {
       merged.logoVariant = "minimal";
     }
 
+    merged.logoUrl = migrateAssetUrl(merged.logoUrl);
+
+    // Never hand one person's untouched sample details to the rest of the team.
+    const hasLegacySample = Object.entries(LEGACY_PERSONAL_DEFAULTS).every(
+      ([key, value]) => merged[key] === value,
+    );
+    if (hasLegacySample) {
+      Object.keys(LEGACY_PERSONAL_DEFAULTS).forEach((key) => {
+        merged[key] = "";
+      });
+    }
+
     return merged;
   } catch {
     return structuredClone(DEFAULT_STATE);
   }
 }
 
+// Relative paths only work inside this app, never in a recipient's inbox, and our own
+// logos should always point at the current asset host.
+function migrateAssetUrl(url) {
+  if (typeof url !== "string" || !url) return url;
+  if (url.startsWith("/")) return asset(url.replace(/^\/+/, "").split("/").pop());
+  const legacyHost = LEGACY_ASSET_HOSTS.find((host) => url.startsWith(`${host}/`));
+  return legacyHost ? asset(url.slice(legacyHost.length + 1)) : url;
+}
+
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function t(key) {
-  return TRANSLATIONS[state.language][key] || TRANSLATIONS.en[key] || key;
-}
-
-function currentBrand() {
-  return BRAND_PRESETS.find((brand) => brand.id === state.brandId) || BRAND_PRESETS[0];
-}
-
-function getBrandLogo(brand) {
-  return brand.logoVariants[brand.cardLogoVariant] || Object.values(brand.logoVariants)[0];
-}
-
-function renderPresetButtons() {
-  elements.presetGrid.innerHTML = "";
-
-  BRAND_PRESETS.forEach((brand) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `preset-card ${brand.id === "custom" ? "preset-card--custom" : ""}`;
-    button.dataset.brandId = brand.id;
-    button.style.setProperty("--preset-bg", brand.cardBg);
-    button.style.setProperty("--preset-accent", brand.accentColor);
-    button.setAttribute("aria-label", brand.name);
-
-    if (brand.id === "custom") {
-      button.textContent = "+";
-    } else {
-      const img = document.createElement("img");
-      img.src = getBrandLogo(brand);
-      img.alt = brand.name;
-      button.appendChild(img);
-    }
-
-    elements.presetGrid.appendChild(button);
-  });
-}
-
-function renderPalettes() {
-  renderPalette("accent", elements.accentPalette, BRAND_COLORS);
-  renderPalette("text", elements.textPalette, TEXT_COLORS);
-  renderPalette("link", elements.linkPalette, LINK_COLORS);
-}
-
-function renderPalette(target, container, colors) {
-  container.innerHTML = "";
-
-  colors.forEach((item) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `color-swatch ${isLightColor(item.value) ? "is-light" : ""}`;
-    button.style.setProperty("--swatch", item.value);
-    button.dataset.colorTarget = target;
-    button.dataset.colorValue = item.value;
-    button.title = `${item.label} ${item.value}`;
-    button.setAttribute("aria-label", `${item.label} ${item.value}`);
-    container.appendChild(button);
-  });
-
-  const custom = document.createElement("button");
-  custom.type = "button";
-  custom.className = "color-swatch color-swatch--custom";
-  custom.dataset.colorTarget = target;
-  custom.dataset.customColor = "true";
-  custom.textContent = "+";
-  custom.setAttribute("aria-label", "Custom color");
-  container.appendChild(custom);
-}
-
-function bindEvents() {
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const nextLanguage = button.dataset.language;
-      if (state.language === nextLanguage) return;
-      state.language = nextLanguage;
-      state.activeEmailIndex = 0;
-      state.infoText = getCurrentBrandInfoText(state.infoVariant);
-      saveAndRender();
-      if (elements.introOverlay && !elements.introOverlay.hidden) {
-        renderIntroStep();
-      }
-    });
-  });
-
-  document.querySelectorAll(".editor-tab").forEach((button) => {
-    button.addEventListener("click", () => activateTab(button.dataset.tabTarget));
-  });
-
-  elements.presetGrid.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-brand-id]");
-    if (!button) return;
-    applyBrand(button.dataset.brandId);
-  });
-
-  elements.resetButton.addEventListener("click", () => {
-    state = structuredClone(DEFAULT_STATE);
-    saveAndRender();
-  });
-
-  bindInput(elements.nameInput, "name");
-  bindInput(elements.titleInput, "title");
-  bindInput(elements.phoneInput, "phone");
-  bindInput(elements.emailInput, "email");
-  bindInput(elements.address1Input, "address1");
-  bindInput(elements.address2Input, "address2");
-  bindInput(elements.websiteLabelInput, "websiteLabel");
-  bindInput(elements.websiteUrlInput, "websiteUrl");
-  bindInput(elements.infoTextInput, "infoText");
-  bindInput(elements.logoUrlInput, "logoUrl");
-  bindInput(elements.bannerUrlInput, "bannerUrl");
-  bindInput(elements.bannerLinkInput, "bannerLink");
-
-  elements.showEmailInput.addEventListener("change", () => {
-    state.showEmail = elements.showEmailInput.checked;
-    saveAndRender();
-  });
-
-  elements.rowLogoInput.addEventListener("change", () => updateRow("logo", elements.rowLogoInput.checked));
-  elements.rowContactInput.addEventListener("change", () => updateRow("contact", elements.rowContactInput.checked));
-  elements.rowAddressInput.addEventListener("change", () => updateRow("address", elements.rowAddressInput.checked));
-  elements.rowWebsiteInput.addEventListener("change", () => updateRow("website", elements.rowWebsiteInput.checked));
-  elements.rowInfoInput.addEventListener("change", () => updateRow("info", elements.rowInfoInput.checked));
-  elements.rowBannerInput.addEventListener("change", () => updateRow("banner", elements.rowBannerInput.checked));
-
-  elements.logoSizeInput.addEventListener("input", () => {
-    state.logoSize = Number(elements.logoSizeInput.value);
-    saveAndRender();
-  });
-
-  elements.signatureWidthInput.addEventListener("input", () => {
-    state.signatureWidth = Number(elements.signatureWidthInput.value);
-    saveAndRender();
-  });
-
-  elements.bannerSpacerInput.addEventListener("input", () => {
-    state.bannerSpacer = Number(elements.bannerSpacerInput.value);
-    saveAndRender();
-  });
-
-  document.querySelectorAll("[data-row-preset]").forEach((button) => {
-    button.addEventListener("click", () => applyRowPreset(button.dataset.rowPreset));
-  });
-
-  document.querySelectorAll("[data-preview-viewport]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.previewViewport = button.dataset.previewViewport;
-      saveAndRender();
-    });
-  });
-
-  elements.shuffleEmailButton.addEventListener("click", shuffleEmail);
-  elements.copyRenderedButton.addEventListener("click", copyRenderedSignature);
-  elements.copyHtmlButton.addEventListener("click", copyHtmlSignature);
-
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".custom-select")) {
-      closeAllSelects();
-    }
-  });
-
-  elements.accentPalette.addEventListener("click", handlePaletteClick);
-  elements.textPalette.addEventListener("click", handlePaletteClick);
-  elements.linkPalette.addEventListener("click", handlePaletteClick);
-
-  elements.closeColorPopover.addEventListener("click", hideColorPopover);
-  elements.applyCustomColorButton.addEventListener("click", applyCustomColor);
-  elements.customHexInput.addEventListener("input", handleHexInput);
-  [elements.customRedInput, elements.customGreenInput, elements.customBlueInput].forEach((input) => {
-    input.addEventListener("input", handleRgbInput);
-  });
-
-  elements.signaturePreview.addEventListener("blur", handleInlineEdit, true);
-
-  elements.introOpenButton?.addEventListener("click", () => showIntro(0));
-  elements.introCloseButton?.addEventListener("click", completeIntro);
-  elements.introSkipButton?.addEventListener("click", completeIntro);
-  elements.introBackButton?.addEventListener("click", previousIntroStep);
-  elements.introNextButton?.addEventListener("click", nextIntroStep);
-  elements.introOverlay?.addEventListener("click", (event) => {
-    if (event.target.matches("[data-intro-close]")) {
-      completeIntro();
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && elements.introOverlay && !elements.introOverlay.hidden) {
-      completeIntro();
-    }
-  });
-
-  window.addEventListener("resize", handleIntroViewportChange);
-  window.addEventListener("scroll", handleIntroViewportChange, true);
-}
-
-function initIntro() {
-  if (!localStorage.getItem(INTRO_STORAGE_KEY)) {
-    window.setTimeout(() => showIntro(0), 550);
-  }
-}
-
-function showIntro(step = 0) {
-  if (!elements.introOverlay) return;
-
-  introStepIndex = clamp(step, 0, currentIntroSteps().length - 1);
-  elements.introOverlay.hidden = false;
-  document.body.classList.add("has-intro-open");
-  renderIntroStep();
-  elements.introNextButton?.focus();
-}
-
-function completeIntro() {
-  if (!elements.introOverlay) return;
-
-  elements.introOverlay.hidden = true;
-  document.body.classList.remove("has-intro-open");
-  localStorage.setItem(INTRO_STORAGE_KEY, "seen");
-  clearIntroHighlight();
-}
-
-function nextIntroStep() {
-  const steps = currentIntroSteps();
-
-  if (introStepIndex >= steps.length - 1) {
-    completeIntro();
-    return;
-  }
-
-  introStepIndex += 1;
-  renderIntroStep();
-}
-
-function previousIntroStep() {
-  introStepIndex = clamp(introStepIndex - 1, 0, currentIntroSteps().length - 1);
-  renderIntroStep();
-}
-
-function renderIntroStep() {
-  if (!elements.introTitle || !elements.introBody) return;
-
-  const steps = currentIntroSteps();
-  const step = steps[introStepIndex] || steps[0];
-  const current = introStepIndex + 1;
-
-  prepareIntroTarget(step);
-
-  elements.introKicker.textContent = `${current} / ${steps.length}`;
-  elements.introTitle.textContent = step.title;
-  elements.introBody.textContent = step.body;
-  elements.introChecklist.innerHTML = step.bullets
-    .map((item) => `<li>${escapeHtml(item)}</li>`)
-    .join("");
-  elements.introDots.innerHTML = steps
-    .map((_, index) => `<span class="intro-dot ${index === introStepIndex ? "is-active" : ""}"></span>`)
-    .join("");
-
-  elements.introBackButton.disabled = introStepIndex === 0;
-  elements.introNextButton.textContent = introStepIndex === steps.length - 1 ? t("introDone") : t("introNext");
-
-  window.setTimeout(() => positionIntroHighlight(), 70);
-}
-
-function currentIntroSteps() {
-  return INTRO_STEPS[state.language] || INTRO_STEPS.en;
-}
-
-function prepareIntroTarget(step) {
-  if (step.tab) {
-    activateTab(step.tab);
-  }
-
-  if (step.viewport && elements.emailViewport) {
-    state.previewViewport = step.viewport;
-    saveAndRender();
-  }
-
-  const target = findIntroTarget(step);
-
-  if (target) {
-    target.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-      inline: "center",
-    });
-  }
-}
-
-function findIntroTarget(step = currentIntroSteps()[introStepIndex]) {
-  if (!step?.target) return null;
-  return document.querySelector(step.target);
-}
-
-function positionIntroHighlight() {
-  if (!elements.introOverlay || elements.introOverlay.hidden) return;
-
-  const step = currentIntroSteps()[introStepIndex] || {};
-  const target = findIntroTarget(step);
-
-  if (!target || !elements.introCard || !elements.introSpotlight) {
-    clearIntroHighlight();
-    centerIntroCard();
-    return;
-  }
-
-  const rect = target.getBoundingClientRect();
-  const padding = window.innerWidth <= 640 ? 8 : 10;
-  const top = clamp(rect.top - padding, 8, window.innerHeight - 24);
-  const left = clamp(rect.left - padding, 8, window.innerWidth - 24);
-  const right = clamp(rect.right + padding, 24, window.innerWidth - 8);
-  const bottom = clamp(rect.bottom + padding, 24, window.innerHeight - 8);
-  const width = Math.max(24, right - left);
-  const height = Math.max(24, bottom - top);
-
-  setRect(elements.introSpotlight, { top, left, width, height });
-  setIntroMasks({ top, left, right, bottom });
-
-  positionIntroCard({ top, left, right, bottom, width, height }, step.placement);
-}
-
-function setIntroMasks(rect) {
-  const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
-  const seamOverlap = 2;
-
-  setRect(elements.introMaskTop, {
-    top: 0,
-    left: 0,
-    width: viewportWidth,
-    height: Math.max(0, rect.top + seamOverlap),
-  });
-
-  setRect(elements.introMaskBottom, {
-    top: Math.max(0, rect.bottom - seamOverlap),
-    left: 0,
-    width: viewportWidth,
-    height: Math.max(0, viewportHeight - rect.bottom + seamOverlap),
-  });
-
-  setRect(elements.introMaskLeft, {
-    top: Math.max(0, rect.top - seamOverlap),
-    left: 0,
-    width: Math.max(0, rect.left + seamOverlap),
-    height: Math.max(0, rect.bottom - rect.top + seamOverlap * 2),
-  });
-
-  setRect(elements.introMaskRight, {
-    top: Math.max(0, rect.top - seamOverlap),
-    left: Math.max(0, rect.right - seamOverlap),
-    width: Math.max(0, viewportWidth - rect.right + seamOverlap),
-    height: Math.max(0, rect.bottom - rect.top + seamOverlap * 2),
-  });
-}
-
-function setRect(element, rect) {
-  if (!element) return;
-
-  element.style.top = `${Math.round(rect.top)}px`;
-  element.style.left = `${Math.round(rect.left)}px`;
-  element.style.width = `${Math.round(rect.width)}px`;
-  element.style.height = `${Math.round(rect.height)}px`;
-}
-
-function positionIntroCard(targetRect, preferredPlacement = "right") {
-  const card = elements.introCard;
-  if (!card) return;
-
-  const margin = 16;
-  const viewportWidth = window.innerWidth;
-  const viewportHeight = window.innerHeight;
-
-  card.style.transform = "";
-
-  card.style.position = "fixed";
-
-  if (viewportWidth <= 700) {
-    card.style.top = "auto";
-    card.style.right = "0.75rem";
-    card.style.bottom = "0.75rem";
-    card.style.left = "0.75rem";
-    card.style.width = "auto";
-    card.style.maxWidth = "none";
-    return;
-  }
-
-  const cardRect = card.getBoundingClientRect();
-  const cardWidth = Math.min(cardRect.width || 380, 400);
-  const cardHeight = Math.min(cardRect.height || 360, viewportHeight - margin * 2);
-
-  const placements = [
-    preferredPlacement,
-    "right",
-    "left",
-    "bottom",
-    "top",
-  ].filter((item, index, array) => item && array.indexOf(item) === index);
-
-  let chosen = null;
-
-  for (const placement of placements) {
-    const candidate = getIntroCardPosition(placement, targetRect, cardWidth, cardHeight, margin);
-    if (
-      candidate.left >= margin &&
-      candidate.top >= margin &&
-      candidate.left + cardWidth <= viewportWidth - margin &&
-      candidate.top + cardHeight <= viewportHeight - margin
-    ) {
-      chosen = candidate;
-      break;
-    }
-  }
-
-  if (!chosen) {
-    chosen = {
-      left: clamp(targetRect.left, margin, viewportWidth - cardWidth - margin),
-      top: clamp(targetRect.bottom + margin, margin, viewportHeight - cardHeight - margin),
-    };
-  }
-
-  card.style.width = `${cardWidth}px`;
-  card.style.maxWidth = `${cardWidth}px`;
-  card.style.left = `${Math.round(chosen.left)}px`;
-  card.style.top = `${Math.round(chosen.top)}px`;
-  card.style.right = "auto";
-  card.style.bottom = "auto";
-}
-
-function getIntroCardPosition(placement, targetRect, cardWidth, cardHeight, margin) {
-  const verticalCenter = targetRect.top + targetRect.height / 2 - cardHeight / 2;
-  const horizontalCenter = targetRect.left + targetRect.width / 2 - cardWidth / 2;
-
-  if (placement === "left") {
-    return { left: targetRect.left - cardWidth - margin, top: verticalCenter };
-  }
-
-  if (placement === "right") {
-    return { left: targetRect.right + margin, top: verticalCenter };
-  }
-
-  if (placement === "top") {
-    return { left: horizontalCenter, top: targetRect.top - cardHeight - margin };
-  }
-
-  return { left: horizontalCenter, top: targetRect.bottom + margin };
-}
-
-function centerIntroCard() {
-  const card = elements.introCard;
-  if (!card) return;
-
-  card.style.position = "fixed";
-  card.style.left = "50%";
-  card.style.top = "50%";
-  card.style.right = "auto";
-  card.style.bottom = "auto";
-  card.style.width = "min(400px, calc(100vw - 2rem))";
-  card.style.maxWidth = "400px";
-  card.style.transform = "translate(-50%, -50%)";
-}
-
-function clearIntroHighlight() {
-  [elements.introSpotlight, elements.introMaskTop, elements.introMaskRight, elements.introMaskBottom, elements.introMaskLeft].forEach((element) => {
-    if (!element) return;
-    element.removeAttribute("style");
-  });
-
-  if (elements.introCard) {
-    elements.introCard.style.transform = "";
-  }
-}
-
-function handleIntroViewportChange() {
-  if (elements.introOverlay && !elements.introOverlay.hidden) {
-    positionIntroHighlight();
-  }
-}
-
-
-
-function bindInput(input, key) {
-  input.addEventListener("input", () => {
-    state[key] = input.value;
-    saveAndRender();
-  });
-}
-
-function activateTab(tab) {
-  document.querySelectorAll(".editor-tab").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.tabTarget === tab);
-  });
-  document.querySelectorAll(".editor-tab-panel").forEach((panel) => {
-    panel.classList.toggle("is-active", panel.dataset.tabPanel === tab);
-  });
-}
-
-function updateRow(row, value) {
-  state.rows[row] = value;
-  saveAndRender();
-}
-
-function applyBrand(brandId) {
-  const brand = BRAND_PRESETS.find((item) => item.id === brandId);
-  if (!brand) return;
-
-  state.brandId = brand.id;
-  state.websiteLabel = brand.websiteLabel;
-  state.websiteUrl = brand.websiteUrl;
-  state.accentColor = brand.accentColor;
-  state.textColor = brand.textColor;
-  state.linkColor = brand.linkColor || brand.accentColor;
-  state.logoVariant = brand.cardLogoVariant;
-  state.logoUrl = brand.logoVariants[brand.cardLogoVariant] || Object.values(brand.logoVariants)[0];
-  state.infoText = getBrandInfoText(brand, state.language, state.infoVariant);
-
-  saveAndRender();
-}
-
-function applyRowPreset(preset) {
-  if (preset === "full") {
-    state.rows = {
-      logo: true,
-      contact: true,
-      address: true,
-      website: true,
-      info: true,
-      banner: Boolean(state.bannerUrl),
-    };
-    state.infoVariant = "full";
-    state.infoText = getCurrentBrandInfoText("full");
-  }
-
-  if (preset === "compact") {
-    state.rows = {
-      logo: true,
-      contact: true,
-      address: false,
-      website: true,
-      info: true,
-      banner: false,
-    };
-    state.infoVariant = "short";
-    state.infoText = getCurrentBrandInfoText("short");
-  }
-
-  if (preset === "minimal") {
-    state.rows = {
-      logo: true,
-      contact: true,
-      address: false,
-      website: true,
-      info: false,
-      banner: false,
-    };
-    state.infoVariant = "short";
-  }
-
-  saveAndRender();
-}
-
-function saveAndRender() {
-  saveState();
-  applyStateToControls();
-  renderAll();
-}
-
-function applyStateToControls() {
-  document.documentElement.lang = state.language;
-
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.language === state.language);
-  });
-
-  document.querySelectorAll("[data-brand-id]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.brandId === state.brandId);
-  });
-
-  elements.nameInput.value = state.name;
-  elements.titleInput.value = state.title;
-  elements.phoneInput.value = state.phone;
-  elements.emailInput.value = state.email;
-  elements.showEmailInput.checked = state.showEmail;
-  elements.address1Input.value = state.address1;
-  elements.address2Input.value = state.address2;
-  elements.websiteLabelInput.value = state.websiteLabel;
-  elements.websiteUrlInput.value = state.websiteUrl;
-  elements.infoTextInput.value = state.infoText;
-  elements.logoUrlInput.value = state.logoUrl;
-  elements.logoSizeInput.value = state.logoSize;
-  elements.signatureWidthInput.value = state.signatureWidth;
-  elements.bannerUrlInput.value = state.bannerUrl;
-  elements.bannerLinkInput.value = state.bannerLink;
-  elements.bannerSpacerInput.value = state.bannerSpacer;
-  elements.rowLogoInput.checked = state.rows.logo;
-  elements.rowContactInput.checked = state.rows.contact;
-  elements.rowAddressInput.checked = state.rows.address;
-  elements.rowWebsiteInput.checked = state.rows.website;
-  elements.rowInfoInput.checked = state.rows.info;
-  elements.rowBannerInput.checked = state.rows.banner;
-  elements.logoSizeValue.textContent = `${state.logoSize}px`;
-  elements.signatureWidthValue.textContent = `${state.signatureWidth}px`;
-  elements.bannerSpacerValue.textContent = `${state.bannerSpacer}px`;
-  elements.accentColorValue.textContent = normalizeHex(state.accentColor);
-  elements.textColorValue.textContent = normalizeHex(state.textColor);
-  elements.linkColorValue.textContent = normalizeHex(state.linkColor);
-
-  document.querySelectorAll("[data-preview-viewport]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.previewViewport === state.previewViewport);
-  });
-
-  elements.emailViewport.classList.toggle("is-mobile", state.previewViewport === "mobile");
-
-  translateStaticText();
-  renderSelects();
-  updatePaletteActiveStates();
-}
-
-function translateStaticText() {
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    node.textContent = t(node.dataset.i18n);
-  });
-
-  document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
-    node.setAttribute("aria-label", t(node.dataset.i18nAria));
-  });
-}
-
-function renderSelects() {
-  renderSelect("signatureStyle", SELECT_DEFS.signatureStyle, state.signatureStyle, (value) => {
-    state.signatureStyle = value;
-    saveAndRender();
-  });
-
-  renderSelect("contactLayout", SELECT_DEFS.contactLayout, state.contactLayout, (value) => {
-    state.contactLayout = value;
-    saveAndRender();
-  });
-
-  renderSelect("bannerPosition", SELECT_DEFS.bannerPosition, state.bannerPosition, (value) => {
-    state.bannerPosition = value;
-    saveAndRender();
-  });
-
-  renderSelect("infoVariant", SELECT_DEFS.infoVariant, state.infoVariant, (value) => {
-    state.infoVariant = value;
-    state.infoText = getCurrentBrandInfoText(value);
-    saveAndRender();
-  });
-
-  const logoOptions = Object.keys(currentBrand().logoVariants).map((key) => ({
-    value: key,
-    labelKey: `logo${capitalize(key)}`,
-  }));
-
-  renderSelect("logoVariant", logoOptions, state.logoVariant, (value) => {
-    const brand = currentBrand();
-    state.logoVariant = value;
-    state.logoUrl = brand.logoVariants[value] || state.logoUrl;
-    saveAndRender();
-  });
-}
-
-function renderSelect(name, options, value, onSelect) {
-  const button = elements[`${name}Button`];
-  const menu = elements[`${name}Menu`];
-  if (!button || !menu) return;
-
-  const selected = options.find((option) => option.value === value) || options[0];
-  button.textContent = t(selected.labelKey) || selected.value;
-  button.onclick = (event) => {
-    event.stopPropagation();
-    const parent = button.closest(".custom-select");
-    const isOpen = parent.classList.contains("is-open");
-    closeAllSelects();
-    parent.classList.toggle("is-open", !isOpen);
-    button.setAttribute("aria-expanded", String(!isOpen));
-  };
-
-  menu.innerHTML = "";
-  options.forEach((option) => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = `select-option ${option.value === value ? "is-active" : ""}`;
-    item.dataset.value = option.value;
-    item.role = "option";
-    item.textContent = t(option.labelKey) || option.value;
-    item.setAttribute("aria-selected", String(option.value === value));
-    item.addEventListener("click", () => {
-      closeAllSelects();
-      onSelect(option.value);
-    });
-    menu.appendChild(item);
-  });
-}
-
-function closeAllSelects() {
-  document.querySelectorAll(".custom-select").forEach((select) => {
-    select.classList.remove("is-open");
-    const button = select.querySelector(".select-button");
-    if (button) button.setAttribute("aria-expanded", "false");
-  });
-}
-
-function updatePaletteActiveStates() {
-  document.querySelectorAll("[data-color-target='accent']").forEach((button) => {
-    button.classList.toggle("is-active", normalizeHex(button.dataset.colorValue) === normalizeHex(state.accentColor));
-  });
-
-  document.querySelectorAll("[data-color-target='text']").forEach((button) => {
-    button.classList.toggle("is-active", normalizeHex(button.dataset.colorValue) === normalizeHex(state.textColor));
-  });
-
-  document.querySelectorAll("[data-color-target='link']").forEach((button) => {
-    button.classList.toggle("is-active", normalizeHex(button.dataset.colorValue) === normalizeHex(state.linkColor));
-  });
-}
-
-function handlePaletteClick(event) {
-  const button = event.target.closest("[data-color-target]");
-  if (!button) return;
-
-  const target = button.dataset.colorTarget;
-  if (button.dataset.customColor) {
-    showColorPopover(target);
-    return;
-  }
-
-  if (target === "accent") {
-    state.accentColor = button.dataset.colorValue;
-  }
-
-  if (target === "text") {
-    state.textColor = button.dataset.colorValue;
-  }
-
-  if (target === "link") {
-    state.linkColor = button.dataset.colorValue;
-  }
-
-  saveAndRender();
-}
-
-function showColorPopover(target) {
-  activeCustomColorTarget = target;
-  const current = target === "accent" ? state.accentColor : target === "link" ? state.linkColor : state.textColor;
-  setColorPopoverValue(current);
-  elements.colorPopover.hidden = false;
-}
-
-function hideColorPopover() {
-  elements.colorPopover.hidden = true;
-}
-
-function setColorPopoverValue(hex) {
-  const normalized = normalizeHex(hex);
-  const rgb = hexToRgb(normalized);
-
-  elements.customColorPreview.style.background = normalized;
-  elements.customHexInput.value = normalized;
-  elements.customRedInput.value = rgb.r;
-  elements.customGreenInput.value = rgb.g;
-  elements.customBlueInput.value = rgb.b;
-}
-
-function handleHexInput() {
-  const value = elements.customHexInput.value.trim();
-  if (!/^#[0-9a-fA-F]{6}$/.test(value)) return;
-  setColorPopoverValue(value);
-}
-
-function handleRgbInput() {
-  const rgb = {
-    r: Number(elements.customRedInput.value),
-    g: Number(elements.customGreenInput.value),
-    b: Number(elements.customBlueInput.value),
-  };
-  const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
-  elements.customColorPreview.style.background = hex;
-  elements.customHexInput.value = hex;
-}
-
-function applyCustomColor() {
-  const hex = normalizeHex(elements.customHexInput.value);
-  if (activeCustomColorTarget === "accent") {
-    state.accentColor = hex;
-  } else if (activeCustomColorTarget === "link") {
-    state.linkColor = hex;
-  } else {
-    state.textColor = hex;
-  }
-  hideColorPopover();
-  saveAndRender();
-}
-
-function renderAll() {
-  renderPreviewEmail();
-  renderSignature();
-}
-
-function renderPreviewEmail() {
-  const emails = EMAIL_EXAMPLES[state.language];
-  const email = emails[state.activeEmailIndex % emails.length];
-  const localPart = email.email.split("@")[0] || "necom";
-  const senderName = `${capitalize(localPart)} NECom`;
-
-  elements.emailSubject.textContent = email.subject;
-  elements.previewAvatar.textContent = localPart.charAt(0).toUpperCase();
-  elements.previewSenderName.textContent = senderName;
-  elements.previewFrom.textContent = `<${email.email}>`;
-  elements.previewEmailBody.textContent = email.text;
-}
-
-function shuffleEmail() {
-  const emails = EMAIL_EXAMPLES[state.language];
-  if (emails.length < 2) return;
-  let nextIndex = state.activeEmailIndex;
-  while (nextIndex === state.activeEmailIndex) {
-    nextIndex = Math.floor(Math.random() * emails.length);
-  }
-  state.activeEmailIndex = nextIndex;
-  saveAndRender();
-}
-
-function renderSignature() {
-  elements.signaturePreview.innerHTML = buildSignatureHtml({ editable: true });
-}
+// ---------------------------------------------------------------------------
+// Signature HTML. Table layout + inline CSS for Gmail, Outlook and Apple Mail.
 
 function buildSignatureHtml(options = {}) {
   const editable = Boolean(options.editable);
@@ -1671,7 +1058,6 @@ function buildSignatureHtml(options = {}) {
   const width = clamp(Number(state.signatureWidth), 300, 620);
   const logoSize = clamp(Number(state.logoSize), 40, 160);
   const logoCellWidth = logoSize + 20;
-  const borderRadius = "0";
   const borderStyle =
     state.signatureStyle === "topBorder"
       ? `border:1px solid #e8e8e8; border-top:5px solid ${accent};`
@@ -1727,11 +1113,14 @@ function buildSignatureHtml(options = {}) {
 
   maybeAddBanner(rows, "bottom", width);
 
+  // The width attribute is what classic Outlook (Word engine) uses; webmail and phones
+  // follow the inline width/max-width instead, so the signature can shrink on mobile.
+  // Borders sit on a cell rather than the table because Outlook draws those reliably.
   return `
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="${width}" style="border-collapse:collapse; width:100%; max-width:${width}px; mso-table-lspace:0pt; mso-table-rspace:0pt;">
       <tr>
-        <td style="padding:0;">
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse; width:100%; max-width:${width}px; ${borderStyle} border-radius:${borderRadius};">
+        <td style="padding:0; ${borderStyle}">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse; width:100%;">
             ${rows.join("")}
           </table>
         </td>
@@ -1754,8 +1143,8 @@ function renderHeaderTable({ editable, logoSize, logoCellWidth, text }) {
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%; border-collapse:collapse; table-layout:fixed;">
       <tr>
         <td valign="middle" style="padding:0; vertical-align:middle; font-size:16px; line-height:20px; color:${text};">
-          <div${editableAttr(editable, "name")} style="font-weight:700; color:${text};">${escapeHtml(state.name)}</div>
-          <div${editableAttr(editable, "title")} style="margin-top:2px; font-size:12px; line-height:16px; color:#222222;">${escapeHtml(state.title)}</div>
+          ${editable || state.name.trim() ? `<div${editableAttr(editable, "name")} style="font-weight:700; color:${text};">${escapeHtml(state.name)}</div>` : ""}
+          ${editable || state.title.trim() ? `<div${editableAttr(editable, "title")} style="margin-top:2px; font-size:12px; line-height:16px; color:#222222;">${escapeHtml(state.title)}</div>` : ""}
         </td>
         ${logoHtml}
       </tr>
@@ -1889,20 +1278,16 @@ function maybeAddBanner(rows, position, width) {
   `);
 }
 
-function handleInlineEdit(event) {
-  const target = event.target.closest("[data-edit-field]");
-  if (!target) return;
-
-  const field = target.dataset.editField;
-  const value = target.innerText.trim();
-
-  if (Object.prototype.hasOwnProperty.call(state, field)) {
-    state[field] = value;
-    saveAndRender();
-  }
-}
+// ---------------------------------------------------------------------------
+// Clipboard
 
 async function copyRenderedSignature() {
+  if (!state.name.trim()) {
+    setCopyStatus(t("nameMissing"));
+    elements.nameInput.focus();
+    return;
+  }
+
   const html = buildSignatureHtml({ editable: false });
 
   try {
@@ -1912,22 +1297,28 @@ async function copyRenderedSignature() {
         "text/plain": new Blob([signaturePlainText()], { type: "text/plain" }),
       });
       await navigator.clipboard.write([item]);
-      setCopyStatus(t("copiedRendered"));
+      setCopyStatus(t("copiedRendered"), elements.copyRenderedButton);
       return;
     }
 
     await navigator.clipboard.writeText(html);
-    setCopyStatus(t("copiedFallback"));
+    setCopyStatus(t("copiedFallback"), elements.copyRenderedButton);
   } catch {
     const copied = legacyCopyHtml(html);
-    setCopyStatus(copied ? t("copiedRendered") : t("copyFailed"));
+    setCopyStatus(copied ? t("copiedRendered") : t("copyFailed"), elements.copyRenderedButton);
   }
 }
 
 async function copyHtmlSignature() {
+  if (!state.name.trim()) {
+    setCopyStatus(t("nameMissing"));
+    elements.nameInput.focus();
+    return;
+  }
+
   try {
     await navigator.clipboard.writeText(buildSignatureHtml({ editable: false }));
-    setCopyStatus(t("copiedHtml"));
+    setCopyStatus(t("copiedHtml"), elements.copyHtmlButton);
   } catch {
     setCopyStatus(t("copyFailed"));
   }
@@ -1957,12 +1348,25 @@ function legacyCopyHtml(html) {
   return success;
 }
 
-function setCopyStatus(message) {
+function setCopyStatus(message, button) {
   elements.copyStatus.textContent = message;
   window.clearTimeout(setCopyStatus.timeoutId);
+
+  const done = button && [t("copiedRendered"), t("copiedHtml"), t("copiedFallback")].includes(message);
+  [elements.copyRenderedButton, elements.copyHtmlButton].forEach((node) => node.classList.remove("is-done"));
+  if (done) {
+    button.classList.add("is-done");
+    button.querySelector("[data-copy-label]").textContent = t("copiedShort");
+  }
+
   setCopyStatus.timeoutId = window.setTimeout(() => {
     elements.copyStatus.textContent = "";
-  }, 2600);
+    [elements.copyRenderedButton, elements.copyHtmlButton].forEach((node) => {
+      node.classList.remove("is-done");
+      const label = node.querySelector("[data-copy-label]");
+      label.textContent = t(label.dataset.i18n);
+    });
+  }, 3200);
 }
 
 function signaturePlainText() {
@@ -1988,6 +1392,9 @@ function signaturePlainText() {
   return parts.filter(Boolean).join("\n");
 }
 
+// ---------------------------------------------------------------------------
+// Helpers
+
 function getCurrentBrandInfoText(variant) {
   return getBrandInfoText(currentBrand(), state.language, variant);
 }
@@ -2002,9 +1409,12 @@ function getBrandInfoText(brand, language, variant) {
   );
 }
 
-function editableAttr(editable, field) {
-  if (!editable) return "";
-  return ` contenteditable="true" data-edit-field="${field}" spellcheck="false"`;
+// In the on-page preview, empty name/title fields show a grey placeholder.
+// The copied signature (editable = false) never carries these attributes.
+function editableAttr(preview, field) {
+  if (!preview) return "";
+  const placeholderKey = `${field}Placeholder`;
+  return TRANSLATIONS.en[placeholderKey] ? ` data-placeholder="${escapeAttribute(t(placeholderKey))}"` : "";
 }
 
 function escapeHtml(value) {
