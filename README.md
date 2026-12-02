@@ -52,7 +52,7 @@ Note that the preset logos load from production (`ASSET_BASE`).
 public/
   index.html      markup
   styles.css      app styles
-  app.js          presets, translations (EN/LV), signature HTML builder, guided tour
+  app.js          presets, translations (EN/LV), UI rendering, signature HTML builder, clipboard
   *.png           logos used by pasted signatures (never rename)
   _headers        Cloudflare headers (old host)
   _redirects      Cloudflare redirect to the new address (old host)

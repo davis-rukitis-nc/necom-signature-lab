@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 — 2026-12
+
+Redesigned as a plain internal tool.
+
+- Light, neutral interface with automatic dark mode. NECom gold is used only for focus and selection.
+- One numbered page (Brand, Your details, Company details, Appearance) replaces the four tabs. Rarely used
+  settings (visible rows, banner, custom logo URL) sit under "More options".
+- The preview stays in view on desktop, with Copy buttons right under it and the install steps for Gmail,
+  Outlook and Apple Mail as tabs. On phones a floating "Preview and copy" shortcut jumps to it.
+- Native, keyboard-friendly controls: segmented buttons, switches, a native colour picker and a native select
+  replace the custom dropdowns and the RGB popover.
+- The guided tour is removed; the page now explains itself. Inline editing inside the preview is removed in
+  favour of the form.
+- The copy button confirms with a green "Copied" state.
+- The preview shows you as the sender.
+
 ## 1.1.0 — 2026-12
 
 - Moved to Vercel at an unlisted path on necom.lv, behind a password, with `noindex` everywhere.
